@@ -74,7 +74,6 @@ Sin duda una definición que sólo habla sobre las nubes rojas, de aquellas
 <details>
 <summary>🧮 Demostración de cálculos (clic para expandir)</summary>
 
-
 👉 [Ver demo interactiva](https://nicomedinap.github.io/preboles.github.io/)
 
 </details>
@@ -123,7 +122,9 @@ Como faltaba información, me puse a recolectar posibles fuentes de datos. Ya no
 
 IMAGEN DE CHILE CON LAS LOCALIZACION DE LAS CAMARAS
 
-<img src="https://raw.githubusercontent.com/nicomedinap/preboles.github.io/refs/heads/main/Documentacion/Clasificacion/chile_camaras_aerodromos.jpg" alt="Mapa de cámaras en Chile" width="220">
+<p align="center">
+  <img src="https://raw.githubusercontent.com/nicomedinap/preboles.github.io/refs/heads/main/Documentacion/Clasificacion/chile_camaras_aerodromos.jpg" alt="Mapa de cámaras en Chile" width="220">
+</p>
 
 Dicho lo anterior, las fuentes de información de Préboles son:
 
