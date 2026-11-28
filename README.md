@@ -58,7 +58,7 @@ Así nació Preboles: Predictor de arreboles. Más evidencia aún de que el ocio
 El arrebol ocurre cuando la luz roja del sol interactúa con las nubes, pintandolas de una paleta de colores 
 
 
-La palabra arrebol proviene del latín rubor ("enrojecimiento" o "rojez") o rubeus ("rojizo"), a través de formas relacionadas con el enrojecimiento. La RAE (https://dle.rae.es/arrebol) lo define de la siguiente forma:
+La palabra arrebol proviene del latín rubor ("enrojecimiento" o "rojez") o rubeus ("rojizo"), a través de formas relacionadas con el enrojecimiento. En inglés, los conceptos pueden ser buscados como afterglow. La RAE (https://dle.rae.es/arrebol) lo define de la siguiente forma:
 
 > Arrebol: De arrebolar. Color rojo, especialmente el de las nubes iluminadas por los rayos del sol o el del rostro.
 
@@ -69,19 +69,27 @@ La palabra arrebol proviene del latín rubor ("enrojecimiento" o "rojez") o rube
   <img src="https://raw.githubusercontent.com/nicomedinap/preboles.github.io/refs/heads/main/Documentacion/Clasificacion/Preboles2.jpg" alt="Preboles 2" width="40%" >
 </p>
 
-Sin duda una definición que sólo habla sobre las nubes rojas, de aquellas 
-
-<details>
-<summary>🧮 Demostración de cálculos (clic para expandir)</summary>
-
-👉 [Ver demo interactiva](https://nicomedinap.github.io/preboles.github.io/)
-
-</details>
-
-
-Aún así, yo creo que esta definición es insuficiente o incompleta para poder hablar o describir el conjunto de fenómenos físicos que ocurren en el Arrebol. Es necesario observar y recolectar información de forma sistemática para su real caracterización cuando el arrebol ocurre. 
+Sin duda una definición que considera por completo el avistamiento de nubes rojas al atardecer. Pero en la práctica, el concepto de arrebol es usado para englobar un grupo de fenómenos ópticos-atmosféricos que ocurren en el amanerce o atardecer, como por ejemplo los rayos crepusculares. Para nuestros propósitos, el arrebol será la radiación percibida del sol, especialmente la luz roja, producto de la interacción de algún tipo de nube. Aún así, yo creo que esta definición es insuficiente o incompleta para poder hablar o describir el conjunto de fenómenos físicos que ocurren en el Arrebol, es necesario definir de mejor manera el concepto, recolectando y observando información de forma sistemática para su real caracterización. 
 
 ## 0.2 Características de Préboles
+
+<p align="center">
+<table>
+  <tr>
+    <td align="center">
+      <img src="https://raw.githubusercontent.com/nicomedinap/preboles.github.io/refs/heads/main/Documentacion/Clasificacion/Preboles_caracteristicas1.png" width="420"><br>
+      <sub>Sí</sub>
+    </td>
+    <td align="center">
+      <img src="https://raw.githubusercontent.com/nicomedinap/preboles.github.io/refs/heads/main/Documentacion/Clasificacion/Preboles_caracteristicas2.png" width="320"><br>
+      <sub>Sí</sub>
+    </td>
+  </tr>
+</table>
+</p>
+
+
+
 
 Préboles es una aplicación web estima qué tan favorables son las condiciones climatológicas para observar un arrebol al amanecer o al atardecer. La diferencia con mi primer modelo, al que llamo el modelo **local** $P_{\rm local}$, es que ya no evalúo únicamente la nubosidad del lugar donde está el observador. Ahora intento representar la ruta de la luz:
 
@@ -105,6 +113,20 @@ Pero un arrebol no es un instante, es una ventana. Por eso al final opero sobre 
 Evolución del concepto
 
 ---
+
+
+
+
+<details>
+<summary>🧮 Demostración de cálculos (clic para expandir)</summary>
+
+👉 [Ver demo interactiva](https://nicomedinap.github.io/preboles.github.io/)
+
+</details>
+
+
+
+
 
 ## Fuentes de información
 
