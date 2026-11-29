@@ -17,34 +17,34 @@ Si quieres saber más, la documentación sigue:
 ---
 
 ### Índice
-0. **[Introducción](#0-introducción)**
-   - [0.1 ¿Qué es el arrebol?](#01-qué-es-el-arrebol)
-   - [0.2 Características de Préboles](#02-qué-calcula-el-modelo-y-qué-no)
-   - [0.3 ¿Para qué podría servir?](#03-la-eterna-pregunta-para-qué-podría-servir)
-1. **[Visualizador de datos](#1-visualizador-de-datos)**
-   - [1.1 El perfil meteorológico](#11-los-datos-el-perfil-meteorológico)
-   - [1.2 ]
-   - [1.3 El acimut solar](#13-el-acimut-solar)
-   - [1.4 Capas, topografía y curvatura](#14-capas-de-nubes-topografía-y-curvatura-de-la-tierra)
-2. **[Modelo óptico](#2-modelo-óptico)**
-   - [2.1 Rayos: refracción y bloqueo](#21-los-rayos-refracción-y-bloqueo-por-el-terreno)
-   - [2.2 Pérdidas: nubes y atmósfera](#22-lo-que-pierde-la-luz-en-el-camino-nubes-y-atmósfera)
-   - [2.3 Aporte de cada nube](#23-lo-que-aporta-cada-nube-emisión-dispersión-filtro-de-color-y-contribución-de-cada-celda)
-   - [2.4 Suma angular](#24-sumar-sobre-los-ángulos-de-visión)
-   - [2.5 Índice Q](#25-de-la-intensidad-al-índice-q)
-   - [2.6 Color rojo](#26-mirando-el-color-rojo)
+1. **[Introducción](#0-introducción)**
+   - [1.1 ¿Qué es el arrebol?](#01-qué-es-el-arrebol)
+   - [1.2 Características de Préboles](#02-qué-calcula-el-modelo-y-qué-no)
+   - [1.3 ¿Para qué podría servir?](#03-la-eterna-pregunta-para-qué-podría-servir)
+2. **[Visualizador de datos](#1-visualizador-de-datos)**
+   - [2.1 El perfil meteorológico](#11-los-datos-el-perfil-meteorológico)
+   - [2.2 ]
+   - [2.3 El acimut solar](#13-el-acimut-solar)
+   - [2.4 Capas, topografía y curvatura](#14-capas-de-nubes-topografía-y-curvatura-de-la-tierra)
+3. **[Modelo óptico](#2-modelo-óptico)**
+   - [3.1 Rayos: refracción y bloqueo](#21-los-rayos-refracción-y-bloqueo-por-el-terreno)
+   - [3.2 Pérdidas: nubes y atmósfera](#22-lo-que-pierde-la-luz-en-el-camino-nubes-y-atmósfera)
+   - [3.3 Aporte de cada nube](#23-lo-que-aporta-cada-nube-emisión-dispersión-filtro-de-color-y-contribución-de-cada-celda)
+   - [3.4 Suma angular](#24-sumar-sobre-los-ángulos-de-visión)
+   - [3.5 Índice Q](#25-de-la-intensidad-al-índice-q)
+   - [3.6 Color rojo](#26-mirando-el-color-rojo)
    - 
-3. **[Clasificación](#3-clasificación)**
-   - [3.1 Episodio Q(α)](#31-un-arrebol-es-un-episodio-qα)
-   - [3.2 Local vs. óptico](#32-modelo-local-y-modelo-óptico-o-cómo-usar-la-diferencia-como-diagnóstico)
+4. **[Clasificación](#3-clasificación)**
+   - [4.1 Episodio Q(α)](#31-un-arrebol-es-un-episodio-qα)
+   - [4.2 Local vs. óptico](#32-modelo-local-y-modelo-óptico-o-cómo-usar-la-diferencia-como-diagnóstico)
    - 
-4. **[Oportunidad pedagógica]**
-   - [4.1 Escala de tiempo del fenómieno]()
-   - [4.2 Visualizando la física]
-   - [4.3 Las implicancias de las predicciones: pensamiento crítico]
+5. **[Oportunidad pedagógica]**
+   - [5.1 Escala de tiempo del fenómieno]()
+   - [5.2 Visualizando la física]
+   - [5.3 Las implicancias de las predicciones: pensamiento crítico]
 ---
 
-## 0. Introducción
+## 1. Introducción
 
 En la pandemia del 2020 aprendí a leer las nubes. Basta con tener tiempo e interés, la verdad. Cualquiera puede hacerlo. Y en ese episodio, tuve tiempo de sobra para mirar el cielo, y no tan lejos esta vez. Ayuda, sin embargo, estar en un lugar donde el clima sea propicio para la ocurrencia de este fenómeno físico: esa es la verdadera suerte. Ahí estaba yo entonces, en Valparaíso, encerrado por la pandemia. Luego de generar un interés genuino en la naturaleza, bastó un par de días para notar patrones en las nubes, y bastaron un par de meses para que las primeras predicciones empezaran a cumplirse de forma esporádica. 
 
@@ -53,24 +53,22 @@ Estos conocimientos naturales fueron utilizados, en ese entonces, para salir pas
 
 Así nació Preboles: Predictor de arreboles. Más evidencia aún de que el ocio es fundamental para nuestras vidas.
 
----
-
-## 0.1 ¿Qué es el arrebol?
+### 1.1 ¿Qué es el arrebol?
 
 El arrebol ocurre cuando una fracción de luz roja del sol interactúa con las nubes, coloreandolas de una paleta de colores cálidos. Cuando las nubes están pintadas, se dice que están *arreboladas*. La palabra arrebol proviene del latín rubor ("enrojecimiento" o "rojez") o rubeus ("rojizo"), a través de formas relacionadas con el enrojecimiento. En inglés, los conceptos pueden ser buscados como afterglow. La RAE (https://dle.rae.es/arrebol) lo define de la siguiente forma:
 
 > Arrebol: De arrebolar. Color rojo, especialmente el de las nubes iluminadas por los rayos del sol o el del rostro.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/nicomedinap/preboles.github.io/refs/heads/main/Documentacion/Clasificacion/Preboles1.jpg" alt="Preboles 1" width="60%" >
+  <img src="https://raw.githubusercontent.com/nicomedinap/preboles.github.io/refs/heads/main/Documentacion/Clasificacion/Preboles1.jpg" alt="Preboles 1" width="80%" >
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/nicomedinap/preboles.github.io/refs/heads/main/Documentacion/Clasificacion/Preboles2.jpg" alt="Preboles 2" width="60%" >
+  <img src="https://raw.githubusercontent.com/nicomedinap/preboles.github.io/refs/heads/main/Documentacion/Clasificacion/Preboles2.jpg" alt="Preboles 2" width="80%" >
 </p>
 
-Sin duda una definición que considera por completo el avistamiento de nubes rojas al atardecer. Pero en la práctica, el concepto de arrebol es usado para englobar un grupo de fenómenos ópticos-atmosféricos que ocurren en el amanerce o atardecer, como por ejemplo los rayos crepusculares. Para nuestros propósitos, el arrebol será la radiación percibida del sol, especialmente la luz roja, producto de la interacción de algún tipo de nube. Aún así, yo creo que esta definición es insuficiente o incompleta para poder hablar o describir el conjunto de fenómenos físicos que ocurren en el Arrebol, es necesario definir de mejor manera el concepto, recolectando y observando información de forma sistemática para su real caracterización. 
+Sin duda una definición que considera por completo el avistamiento de nubes rojas al atardecer. Pero en la práctica, el concepto de arrebol es usado para englobar un grupo de fenómenos ópticos-atmosféricos que ocurren en el amanecer o atardecer, como por ejemplo los rayos crepusculares. Para nuestros propósitos, el arrebol será la radiación percibida del sol, especialmente la luz roja, producto de la interacción de algún tipo de nube. Aún así, yo creo que esta definición es insuficiente o incompleta para poder hablar o describir el conjunto de fenómenos físicos que ocurren en el Arrebol, es necesario definir de mejor manera el concepto, recolectando y observando información de forma sistemática para su real caracterización. 
 
-## 0.2 Características de Préboles
+### 1.2 Características de Préboles
 
 Préboles es una aplicación web que utiliza datos meteorológicos y, dadas unas coordenadas, realiza una estimación de la ocurrencia del arrebol según un método. Está escrita en JavaScript, usa [Open-Meteo](https://open-meteo.com) como fuente de datos meteorológicos principal. SunCalc para la posición y la hora de salida y puesta del Sol. Entrega una probabilidad para ciudades y observatorios de Chile, para el amanecer y el atardecer, con un ranking de ciudades, mapas de distribución de la probabilidad y otras propiedades útiles para la detección. 
  
@@ -86,21 +84,20 @@ El modelo estima **qué tan favorables** son las condiciones para el arrebol dad
 
 ---
 
-## 0.3 ¿Para qué podría servir?
+### 1.3 ¿Para qué podría servir?
 
 El arrebol goza de cierta popularidad entre las multitudes. Existe gente interesada en él por motivos muy distintos, principalmente solo por la experiencia, como para captura audiovisual. Préboles ayuda en la detección del fenómeno, por ende ayuda en la logística: planificación de recursos, desplazamiento a un lugar de observación, etc.
 
 También, Préboles posee valor pedagógico, dado que la gente ve aplicado el método científico ante un fenómeno tan cotidiano de la experiencia humana. Muchas personas no saben que el fenómeno tiene nombre, y la cara se les ilumina ante la predicción del color de las nubes. Ese es un momento que pocas veces es posible generar en ciencias físicas. Si ese momento es administrado correctamente, elementos de física, geometría, cálculo y análisis de datos pueden ser presentados como elementos constructores de la realidad. 
 
-Finalmente, y no menos importante: es un fenómeno bonito e interesante. Hay valor científico en predecir y señalar cuándo ocurrirá algo hermoso, particularmente cuando hay luz involucrada (dadas las tendencias astronómicas del autor). Chile tiene una geografía privilegiada para la ciencia, es necesario realizar esfuerzos en explorar las posibilidades, y así poder ser consientes que somos parte de algo más grande, a lo menos, dos veces al día. 
+Finalmente, y no menos importante: es un fenómeno bonito e interesante. Hay valor científico en predecir y señalar cuándo ocurrirá algo hermoso, particularmente cuando hay luz involucrada, un forma transferencia tecnológica de la astrofísica a la observación de nubes. Chile tiene una geografía privilegiada para la ciencia, es necesario realizar esfuerzos en explorar las posibilidades, y así poder ser consientes que somos parte de algo más grande, a lo menos, dos veces al día; y que nacimos en un lugar 
 
 ---
 
-## 1. Visualizador de datos
+## 2. Visualizador de datos
 
 
-
-## 1.1 El perfil metereológico
+### 2.1 El perfil metereológico
  
 Modelo local: 
 
@@ -370,6 +367,17 @@ https://aipchile.dgac.gob.cl/camara/
 
 
 
+## 5. Oportunidad pedagógica
+
+En el contexto del enfoque pedagógico problematizado, el Arrebol se puede usar como un problema estructurante, es decir, es posible usar la observación cotidiana de las nubes para la enseñanza y discusión de las tres diferentes etapas del método científico: Que explique la evidencia, que sea una teoría falsable, y que realice predicciones testeables. 
+
+Las herramientas usadas para construir Préboles son las mismas que cualquier estudiantes de ciencias básicas y son las que se enseñan en los primeros cursos, tales como vectores, calculo, geometría esférica. Y la gran ventaja es que, la escala temporal de los fenómenos físicos del arrebol es del orden de los minutos, por ende, al hacer una predicción, en realidad uno está **prediciendo el futuro**. Esto es muy llamativo para la gente, y dota de significado científico un concepto hurtado por la pseudo-ciencias. 
+
+Dentro de una estructura curricular espiral, en el cual las mismas herramientas se ponen a prueba una y otra y otra vez, el enfoque problematizado favorece la transferencia y la consolidación del conocimiento científico, desde un plano abstracto, casi nétamente matemático, a estar esquematizado en una experiencia cotidiana: Los rayos de sol ahora son vectores, las nubes son superficies reflectivas y la tierra es curva. 
+
+La observación es validada como conocimiento empírico. Decir “hubo arrebol” se vuelve evidencia de un fenómeno físico que tiene explicación (las nubes altas seguían iluminadas con luz muy enrojecida y el Sol bajo el horizonte). Cuando la clasificación de una persona no coincide con la de otra o el modelo, hay que defender la postura, y esa discrepancia puede llevar a nuevo conocimiento. Esto tiene valor porque la argumentación no es opcional en una educación orientada al pensamiento crítico.
+
+El arrebol parte de algo que el estudiante ya vio, y la abstracción llega después, como respuesta a una pregunta que él mismo se hizo. Además ocurre todos los días, así que cada tarde es una nueva oportunidad para aplicar la ciencia y validar las observaciones.
 
 ---
 
