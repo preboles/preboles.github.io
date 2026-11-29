@@ -62,43 +62,37 @@ El arrebol ocurre cuando una fracción de luz roja del sol interactúa con las n
 > Arrebol: De arrebolar. Color rojo, especialmente el de las nubes iluminadas por los rayos del sol o el del rostro.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/nicomedinap/preboles.github.io/refs/heads/main/Documentacion/Clasificacion/Preboles1.jpg" alt="Preboles 1" width="40%" >
+  <img src="https://raw.githubusercontent.com/nicomedinap/preboles.github.io/refs/heads/main/Documentacion/Clasificacion/Preboles1.jpg" alt="Preboles 1" width="60%" >
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/nicomedinap/preboles.github.io/refs/heads/main/Documentacion/Clasificacion/Preboles2.jpg" alt="Preboles 2" width="40%" >
+  <img src="https://raw.githubusercontent.com/nicomedinap/preboles.github.io/refs/heads/main/Documentacion/Clasificacion/Preboles2.jpg" alt="Preboles 2" width="60%" >
 </p>
 
 Sin duda una definición que considera por completo el avistamiento de nubes rojas al atardecer. Pero en la práctica, el concepto de arrebol es usado para englobar un grupo de fenómenos ópticos-atmosféricos que ocurren en el amanerce o atardecer, como por ejemplo los rayos crepusculares. Para nuestros propósitos, el arrebol será la radiación percibida del sol, especialmente la luz roja, producto de la interacción de algún tipo de nube. Aún así, yo creo que esta definición es insuficiente o incompleta para poder hablar o describir el conjunto de fenómenos físicos que ocurren en el Arrebol, es necesario definir de mejor manera el concepto, recolectando y observando información de forma sistemática para su real caracterización. 
 
 ## 0.2 Características de Préboles
 
-Préboles es una aplicación web que utiliza datos meteorológicos y, dadas unas coordenadas, realiza una estimación de la ocurrencia del arrebol según un método. Está escrita en JavaScript, usa [Open-Meteo](https://open-meteo.com) como fuente de datos meteorológicos principal. SunCalc para la posición y la hora de salida y puesta del Sol. Entrega una probabilidad para ciudades y observatorios de Chile, para el amanecer y el atardecer, con un ranking, mapas, un detalle por lugar y una estimación de incertidumbre.
+Préboles es una aplicación web que utiliza datos meteorológicos y, dadas unas coordenadas, realiza una estimación de la ocurrencia del arrebol según un método. Está escrita en JavaScript, usa [Open-Meteo](https://open-meteo.com) como fuente de datos meteorológicos principal. SunCalc para la posición y la hora de salida y puesta del Sol. Entrega una probabilidad para ciudades y observatorios de Chile, para el amanecer y el atardecer, con un ranking de ciudades, mapas de distribución de la probabilidad y otras propiedades útiles para la detección. 
  
 Hay dos estimaciones, que responden a preguntas distintas:
  
-- **Modelo local** $P_{\rm local}$: usa las condiciones sobre la cabeza del observador (nubosidad por capa, elevación solar, humedad, radiación, viento en altura). Todas las variables se interpolan al instante exacto del arrebol, cuando el Sol está a $-2^\circ$ de elevación.
-- **Modelo óptico** $P_{\rm óptico}$: sigue la luz desde el Sol hasta el observador, a través de la atmósfera y de las nubes que hay lejos, en la dirección del Sol.
+- **Modelo local** $P_{\rm local}$: usa las condiciones sobre la cabeza del observador (nubosidad por capa, elevación solar, humedad, radiación, viento en altura). Todas las variables se interpolan al instante del arrebol, estimado para las nubes altas, cuando el angulo Solar $\alpha$ está a $-2^\circ$ de elevación. Es un modelo "experto", basado en datos y experiencia. Se basa en una suma logística de la información disponible. 
+- **Modelo óptico** $P_{\rm óptico}$: Extensión natural del modelo anterior, incluyendo física óptica y geometría. Sigue la luz desde el Sol hasta el observador, a través de la atmósfera y de las nubes que hay lejos, en la dirección del Sol. En términos simbólicos, podemos representar la ruta de la luz como
 
-Es necesario ser honesto con lo que el modelo es y lo que no es:
+$$ \text{Sol}\longrightarrow\text{atmósfera}\longrightarrow \text{nube}\longrightarrow\text{atmósfera}\longrightarrow\text{observador} 
+$$
 
-- **No es una probabilidad calibrada.** Para interpretarlo como la probabilidad de ver un arrebol real tiene que compararse con observaciones y ajustarse. Eso está pendiente (y es el objetivo de la recolección de datos).
-- **No es el color percibido.** No incluye la respuesta visual, el espectro completo, el fondo del cielo ni una adaptación fotométrica.
-- Es un modelo **semiempírico**: algunas ecuaciones vienen de principios físicos conocidos, otras son aproximaciones.
-
-En términos simbólicos, podemos representar la ruta de la luz como
-
-$$ \text{Sol}\longrightarrow\text{atmósfera}\longrightarrow \text{nube}\longrightarrow\text{atmósfera}\longrightarrow\text{observador} $$
+El modelo estima **qué tan favorables** son las condiciones para el arrebol dadas las coordenadas geográficas. Préboles no estima una "probabilidad calibrada", para eso es necesario tener una base de datos con la que contrastar, pero esa es una de las líneas de desarrollo del proyecto. 
 
 ---
 
 ## 0.3 ¿Para qué podría servir?
 
-El arrebol goza de cierta popularidad entre las multitudes. Existe gente interesada en él por motivos muy distintos:
- 
-- **Fotografía, planificación, observación del cielo y educación:** Justamente, en este último aspecto reflexionaremos un poco más tarde. 
--
-- porque es bonito. Hay un valor en predecir algo hermoso solo para ir a verlo.
- 
+El arrebol goza de cierta popularidad entre las multitudes. Existe gente interesada en él por motivos muy distintos, principalmente solo por la experiencia, como para captura audiovisual. Préboles ayuda en la detección del fenómeno, por ende ayuda en la logística: planificación de recursos, desplazamiento a un lugar de observación, etc.
+
+También, Préboles posee valor pedagógico, dado que la gente ve aplicado el método científico ante un fenómeno tan cotidiano de la experiencia humana. Muchas personas no saben que el fenómeno tiene nombre, y la cara se les ilumina ante la predicción del color de las nubes. Ese es un momento que pocas veces es posible generar en ciencias físicas. Si ese momento es administrado correctamente, elementos de física, geometría, cálculo y análisis de datos pueden ser presentados como elementos constructores de la realidad. 
+
+Finalmente, y no menos importante: es un fenómeno bonito e interesante. Hay valor científico en predecir y señalar cuándo ocurrirá algo hermoso, particularmente cuando hay luz involucrada (dadas las tendencias astronómicas del autor). Chile tiene una geografía privilegiada para la ciencia, es necesario realizar esfuerzos en explorar las posibilidades, y así poder ser consientes que somos parte de algo más grande, a lo menos, dos veces al día. 
 
 ---
 
