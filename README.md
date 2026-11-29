@@ -8,19 +8,19 @@ Préboles: Predictor de arreboles
 
 Préboles es un visualizador de información meteorológico que estima, mediante un modelo físico semiempírico, qué tan favorables son las condiciones para un arrebol al amanecer o al atardecer, considerando el camino óptico de la luz desde el Sol hasta el observador.
 
-Prueba un demo del **modelo Local** en el siguiente link: [preboles.github.io](https://preboles.github.io){:target="_blank"}
+Prueba un demo del **modelo Local** $P_{\rm local}$ en el siguiente link: [preboles.github.io](https://preboles.github.io){:target="_blank"}
+
+Prueba el **modelo óptico** $P_{\rm óptico}$ pronto.
 
 Si quieres saber más, la documentación sigue:
 
 ---
 
 ### Índice
-
 0. **[Introducción](#0-introducción)**
    - [0.1 ¿Qué es el arrebol?](#01-qué-es-el-arrebol)
    - [0.2 Características de Préboles](#02-qué-calcula-el-modelo-y-qué-no)
    - [0.3 ¿Para qué podría servir?](#03-la-eterna-pregunta-para-qué-podría-servir)
-
 1. **[Visualizador de datos](#1-visualizador-de-datos)**
    - [1.1 El perfil meteorológico](#11-los-datos-el-perfil-meteorológico)
    - [1.2 ]
@@ -33,9 +33,11 @@ Si quieres saber más, la documentación sigue:
    - [2.4 Suma angular](#24-sumar-sobre-los-ángulos-de-visión)
    - [2.5 Índice Q](#25-de-la-intensidad-al-índice-q)
    - [2.6 Color rojo](#26-mirando-el-color-rojo)
+   - 
 3. **[Clasificación](#3-clasificación)**
    - [3.1 Episodio Q(α)](#31-un-arrebol-es-un-episodio-qα)
    - [3.2 Local vs. óptico](#32-modelo-local-y-modelo-óptico-o-cómo-usar-la-diferencia-como-diagnóstico)
+   - 
 4. **[Oportunidad pedagógica]**
    - [4.1 Escala de tiempo del fenómieno]()
    - [4.2 Visualizando la física]
@@ -55,10 +57,7 @@ Así nació Preboles: Predictor de arreboles. Más evidencia aún de que el ocio
 
 ## 0.1 ¿Qué es el arrebol?
 
-El arrebol ocurre cuando la luz roja del sol interactúa con las nubes, pintandolas de una paleta de colores 
-
-
-La palabra arrebol proviene del latín rubor ("enrojecimiento" o "rojez") o rubeus ("rojizo"), a través de formas relacionadas con el enrojecimiento. En inglés, los conceptos pueden ser buscados como afterglow. La RAE (https://dle.rae.es/arrebol) lo define de la siguiente forma:
+El arrebol ocurre cuando una fracción de luz roja del sol interactúa con las nubes, coloreandolas de una paleta de colores cálidos. Cuando las nubes están pintadas, se dice que están *arreboladas*. La palabra arrebol proviene del latín rubor ("enrojecimiento" o "rojez") o rubeus ("rojizo"), a través de formas relacionadas con el enrojecimiento. En inglés, los conceptos pueden ser buscados como afterglow. La RAE (https://dle.rae.es/arrebol) lo define de la siguiente forma:
 
 > Arrebol: De arrebolar. Color rojo, especialmente el de las nubes iluminadas por los rayos del sol o el del rostro.
 
@@ -73,46 +72,64 @@ Sin duda una definición que considera por completo el avistamiento de nubes roj
 
 ## 0.2 Características de Préboles
 
+Préboles es una aplicación web que utiliza datos meteorológicos y, dadas unas coordenadas, realiza una estimación de la ocurrencia del arrebol según un método. Está escrita en JavaScript, usa [Open-Meteo](https://open-meteo.com) como fuente de datos meteorológicos principal. SunCalc para la posición y la hora de salida y puesta del Sol. Entrega una probabilidad para ciudades y observatorios de Chile, para el amanecer y el atardecer, con un ranking, mapas, un detalle por lugar y una estimación de incertidumbre.
+ 
+Hay dos estimaciones, que responden a preguntas distintas:
+ 
+- **Modelo local** $P_{\rm local}$: usa las condiciones sobre la cabeza del observador (nubosidad por capa, elevación solar, humedad, radiación, viento en altura). Todas las variables se interpolan al instante exacto del arrebol, cuando el Sol está a $-2^\circ$ de elevación.
+- **Modelo óptico** $P_{\rm óptico}$: sigue la luz desde el Sol hasta el observador, a través de la atmósfera y de las nubes que hay lejos, en la dirección del Sol.
+
+Es necesario ser honesto con lo que el modelo es y lo que no es:
+
+- **No es una probabilidad calibrada.** Para interpretarlo como la probabilidad de ver un arrebol real tiene que compararse con observaciones y ajustarse. Eso está pendiente (y es el objetivo de la recolección de datos, ver [Fuentes de información](#fuentes-de-información)).
+- **No es el color percibido.** No incluye la respuesta visual, el espectro completo, el fondo del cielo ni una adaptación fotométrica.
+- **No es una simulación completa de transferencia radiativa.** Es un modelo **semiempírico**: algunas ecuaciones vienen de principios físicos conocidos, otras son aproximaciones, y algunos parámetros, lo confieso, los elegí a dedo.
+
+En términos simbólicos, podemos representar la ruta de la luz como
+
+$$ \text{Sol}\longrightarrow\text{atmósfera}\longrightarrow \text{nube}\longrightarrow\text{atmósfera}\longrightarrow\text{observador} $$
+
+---
+
+## 0.3 ¿Para qué podría servir?
+
+El arrebol goza de cierta popularidad entre las multitudes. Existe gente interesada en él por motivos muy distintos:
+ 
+- **Fotografía y contemplación:** saber con anticipación si vale la pena salir a mirar el cielo, dónde ponerse y a qué hora.
+- **Turismo y planificación:** comparar ciudades y lugares (por ejemplo, con el ranking de ciudades con mejores condiciones al atardecer) y elegir dónde estar.
+- **Astronomía y observación del cielo:** el modelo se aplica también a observatorios (como ALMA), donde la nubosidad y la geometría hacia el Sol importan.
+- **Ciencia ciudadana:** cualquiera puede aportar observaciones y clasificaciones, que sirven para calibrar el modelo.
+- **Física y educación:** el fenómeno reúne geometría esférica, refracción, dispersión, transmisión y color en un solo problema (ver [sección 4](#4-oportunidad-pedagógica)).
+Y, para ser francos, la eterna pregunta de para qué sirve algo se responde a veces con una sola palabra: porque es bonito. Hay un valor en predecir algo hermoso solo para ir a verlo.
+ 
+Justamente, en este último aspecto reflexionaremos un poco más tarde. 
+
+---
+
+## 1. Visualizador de datos
+
+
+
+## 1.1 El perfil metereológico
+ 
+Modelo local: 
+
 <p align="center">
 <table>
   <tr>
     <td align="center">
-      <img src="https://raw.githubusercontent.com/nicomedinap/preboles.github.io/refs/heads/main/Documentacion/Clasificacion/Preboles_caracteristicas1.png" width="420"><br>
-      <sub>Sí</sub>
+      <img src="https://raw.githubusercontent.com/nicomedinap/preboles.github.io/refs/heads/main/Documentacion/Clasificacion/Preboles_caracteristicas1.png" width="460"><br>
+      <sub>Información disponible para caada ciudad. En este caso, Punta Arenas</sub>
     </td>
     <td align="center">
-      <img src="https://raw.githubusercontent.com/nicomedinap/preboles.github.io/refs/heads/main/Documentacion/Clasificacion/Preboles_caracteristicas2.png" width="320"><br>
-      <sub>Sí</sub>
+      <img src="https://raw.githubusercontent.com/nicomedinap/preboles.github.io/refs/heads/main/Documentacion/Clasificacion/Preboles_caracteristicas2.png" width="300"><br>
+      <sub>Ranking de ciudades con mejores condiciones para la ocurrencia del arrebol al atardecer</sub>
     </td>
   </tr>
 </table>
 </p>
 
 
-
-
-Préboles es una aplicación web estima qué tan favorables son las condiciones climatológicas para observar un arrebol al amanecer o al atardecer. La diferencia con mi primer modelo, al que llamo el modelo **local** $P_{\rm local}$, es que ya no evalúo únicamente la nubosidad del lugar donde está el observador. Ahora intento representar la ruta de la luz:
-
-$$ \text{Sol}\longrightarrow\text{atmósfera}\longrightarrow \text{nube}\longrightarrow\text{atmósfera}\longrightarrow\text{observador} $$
-
-Según las aproximaciones del modelo, una nube contribuye al resultado si:
-
-1. existe nubosidad en su posición y altura;
-2. recibe iluminación solar;
-3. la geometría Sol–nube–observador favorece la interacción óptica adoptada;
-4. la luz puede llegar a la nube y salir de ella sin una atenuación excesiva;
-5. el terreno y las nubes interpuestas no bloquean el trayecto;
-6. su contribución es significativa para alguno de los ángulos de visión evaluados.
-
-El resultado se construye sumando las contribuciones de las celdas nubosas a lo largo de rayos de observación, para una elevación solar dada. A ese estadístico lo llamo el **modelo óptico** $P_{\rm óptico}$, y existe uno para cada valor de elevación solar $\alpha_i$.
-
-Pero un arrebol no es un instante, es una ventana. Por eso al final opero sobre todo el intervalo: sumo las intensidades $\Delta I$ de los rayos para cada elevación solar $\alpha_i$ y construyo un estadístico que indique si se dieron las condiciones físicas para que ocurriera el arrebol (un 1) o no se dieron, o no ocurrió (un 0). Ese número lo llamo el **índice** $Q(\alpha)$, por ninguna razón particular: la $Q$ viene después de la $P$.
-
----
-
-Evolución del concepto
-
----
 
 
 
