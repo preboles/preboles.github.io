@@ -81,9 +81,9 @@ Hay dos estimaciones, que responden a preguntas distintas:
 
 Es necesario ser honesto con lo que el modelo es y lo que no es:
 
-- **No es una probabilidad calibrada.** Para interpretarlo como la probabilidad de ver un arrebol real tiene que compararse con observaciones y ajustarse. Eso está pendiente (y es el objetivo de la recolección de datos, ver [Fuentes de información](#fuentes-de-información)).
+- **No es una probabilidad calibrada.** Para interpretarlo como la probabilidad de ver un arrebol real tiene que compararse con observaciones y ajustarse. Eso está pendiente (y es el objetivo de la recolección de datos).
 - **No es el color percibido.** No incluye la respuesta visual, el espectro completo, el fondo del cielo ni una adaptación fotométrica.
-- **No es una simulación completa de transferencia radiativa.** Es un modelo **semiempírico**: algunas ecuaciones vienen de principios físicos conocidos, otras son aproximaciones, y algunos parámetros, lo confieso, los elegí a dedo.
+- Es un modelo **semiempírico**: algunas ecuaciones vienen de principios físicos conocidos, otras son aproximaciones.
 
 En términos simbólicos, podemos representar la ruta de la luz como
 
@@ -95,14 +95,10 @@ $$ \text{Sol}\longrightarrow\text{atmósfera}\longrightarrow \text{nube}\longrig
 
 El arrebol goza de cierta popularidad entre las multitudes. Existe gente interesada en él por motivos muy distintos:
  
-- **Fotografía y contemplación:** saber con anticipación si vale la pena salir a mirar el cielo, dónde ponerse y a qué hora.
-- **Turismo y planificación:** comparar ciudades y lugares (por ejemplo, con el ranking de ciudades con mejores condiciones al atardecer) y elegir dónde estar.
-- **Astronomía y observación del cielo:** el modelo se aplica también a observatorios (como ALMA), donde la nubosidad y la geometría hacia el Sol importan.
-- **Ciencia ciudadana:** cualquiera puede aportar observaciones y clasificaciones, que sirven para calibrar el modelo.
-- **Física y educación:** el fenómeno reúne geometría esférica, refracción, dispersión, transmisión y color en un solo problema (ver [sección 4](#4-oportunidad-pedagógica)).
-Y, para ser francos, la eterna pregunta de para qué sirve algo se responde a veces con una sola palabra: porque es bonito. Hay un valor en predecir algo hermoso solo para ir a verlo.
+- **Fotografía, planificación, observación del cielo y educación:** Justamente, en este último aspecto reflexionaremos un poco más tarde. 
+-
+- porque es bonito. Hay un valor en predecir algo hermoso solo para ir a verlo.
  
-Justamente, en este último aspecto reflexionaremos un poco más tarde. 
 
 ---
 
