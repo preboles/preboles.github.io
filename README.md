@@ -3,10 +3,10 @@
 Préboles: Predictor de arreboles
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/nicomedinap/nicomedinap.github.io/refs/heads/master/imagenes/preboles.png" alt="Description" width="350" height="200" >
+  <img src="https://raw.githubusercontent.com/nicomedinap/nicomedinap.github.io/refs/heads/master/imagenes/preboles.png" alt="Description" width="550" height="300" >
 </p>
 
-Préboles es un visualizador de información meteorológico que estima, mediante un modelo físico semiempírico, qué tan favorables son las condiciones para un arrebol al amanecer o al atardecer, considerando el camino óptico de la luz desde el Sol hasta el observador.
+Préboles es un gestor de información meteorológica que estima, mediante un modelo físico semiempírico, qué tan favorables son las condiciones para un arrebol al amanecer o al atardecer, considerando el camino óptico de la luz desde el Sol hasta el observador.
 
 Prueba un demo del **modelo Local** $P_{\rm local}$ en el siguiente link: [preboles.github.io](https://preboles.github.io){:target="_blank"}
 
@@ -23,28 +23,25 @@ Si quieres saber más, la documentación sigue:
    - [1.3 ¿Para qué podría servir?](#03-la-eterna-pregunta-para-qué-podría-servir)
 2. **[Visualizador de datos](#1-visualizador-de-datos)**
    - [2.1 El perfil meteorológico](#11-los-datos-el-perfil-meteorológico)
-   - [2.2 ]
-   - [2.3 El acimut solar](#13-el-acimut-solar)
-   - [2.4 Capas, topografía y curvatura](#14-capas-de-nubes-topografía-y-curvatura-de-la-tierra)
+   - [2.2 El Ranking de ciudades]
+   - [2.3 Capas, topografía y curvatura](#14-capas-de-nubes-topografía-y-curvatura-de-la-tierra)
+3. **[Modelo Local]**
 3. **[Modelo óptico](#2-modelo-óptico)**
    - [3.1 Rayos: refracción y bloqueo](#21-los-rayos-refracción-y-bloqueo-por-el-terreno)
-   - [3.2 Pérdidas: nubes y atmósfera](#22-lo-que-pierde-la-luz-en-el-camino-nubes-y-atmósfera)
-   - [3.3 Aporte de cada nube](#23-lo-que-aporta-cada-nube-emisión-dispersión-filtro-de-color-y-contribución-de-cada-celda)
+   - [3.2 Nubes y atmósfera](#22-lo-que-pierde-la-luz-en-el-camino-nubes-y-atmósfera)
    - [3.4 Suma angular](#24-sumar-sobre-los-ángulos-de-visión)
    - [3.5 Índice Q](#25-de-la-intensidad-al-índice-q)
    - [3.6 Color rojo](#26-mirando-el-color-rojo)
-   - 
 4. **[Clasificación](#3-clasificación)**
    - [4.1 Episodio Q(α)](#31-un-arrebol-es-un-episodio-qα)
    - [4.2 Local vs. óptico](#32-modelo-local-y-modelo-óptico-o-cómo-usar-la-diferencia-como-diagnóstico)
-   - 
 5. **[Oportunidad pedagógica]**
    - [5.1 Escala de tiempo del fenómieno]()
    - [5.2 Visualizando la física]
    - [5.3 Las implicancias de las predicciones: pensamiento crítico]
 ---
 
-## 1. Introducción
+# 1. Introducción
 
 En la pandemia del 2020 aprendí a leer las nubes. Basta con tener tiempo e interés, la verdad. Cualquiera puede hacerlo. Y en ese episodio, tuve tiempo de sobra para mirar el cielo, y no tan lejos esta vez. Ayuda, sin embargo, estar en un lugar donde el clima sea propicio para la ocurrencia de este fenómeno físico: esa es la verdadera suerte. Ahí estaba yo entonces, en Valparaíso, encerrado por la pandemia. Luego de generar un interés genuino en la naturaleza, bastó un par de días para notar patrones en las nubes, y bastaron un par de meses para que las primeras predicciones empezaran a cumplirse de forma esporádica. 
 
@@ -53,7 +50,7 @@ Estos conocimientos naturales fueron utilizados, en ese entonces, para salir pas
 
 Así nació Preboles: Predictor de arreboles. Más evidencia aún de que el ocio es fundamental para nuestras vidas.
 
-### 1.1 ¿Qué es el arrebol?
+## 1.1 ¿Qué es el arrebol?
 
 El arrebol ocurre cuando una fracción de luz roja del sol interactúa con las nubes, coloreandolas de una paleta de colores cálidos. Cuando las nubes están pintadas, se dice que están *arreboladas*. La palabra arrebol proviene del latín rubor ("enrojecimiento" o "rojez") o rubeus ("rojizo"), a través de formas relacionadas con el enrojecimiento. En inglés, los conceptos pueden ser buscados como afterglow. La RAE (https://dle.rae.es/arrebol) lo define de la siguiente forma:
 
@@ -68,9 +65,9 @@ El arrebol ocurre cuando una fracción de luz roja del sol interactúa con las n
 
 Sin duda una definición que considera por completo el avistamiento de nubes rojas al atardecer. Pero en la práctica, el concepto de arrebol es usado para englobar un grupo de fenómenos ópticos-atmosféricos que ocurren en el amanecer o atardecer, como por ejemplo los rayos crepusculares. Para nuestros propósitos, el arrebol será la radiación percibida del sol, especialmente la luz roja, producto de la interacción de algún tipo de nube. Aún así, yo creo que esta definición es insuficiente o incompleta para poder hablar o describir el conjunto de fenómenos físicos que ocurren en el Arrebol, es necesario definir de mejor manera el concepto, recolectando y observando información de forma sistemática para su real caracterización. 
 
-### 1.2 Características de Préboles
+## 1.2 Características de Préboles
 
-Préboles es una aplicación web que utiliza datos meteorológicos y, dadas unas coordenadas, realiza una estimación de la ocurrencia del arrebol según un método. Está escrita en JavaScript, usa [Open-Meteo](https://open-meteo.com) como fuente de datos meteorológicos principal. SunCalc para la posición y la hora de salida y puesta del Sol. Entrega una probabilidad para ciudades y observatorios de Chile, para el amanecer y el atardecer, con un ranking de ciudades, mapas de distribución de la probabilidad y otras propiedades útiles para la detección. 
+Préboles es una aplicación web que utiliza datos meteorológicos y, dadas unas coordenadas, realiza una estimación de la ocurrencia del arrebol según uno de los métodos disponibles. Está escrita en JavaScript, usa [Open-Meteo](https://open-meteo.com) como fuente de datos meteorológicos principal. SunCalc para la posición y la hora de salida y puesta del Sol. Entrega una probabilidad para ciudades y observatorios de Chile, para el amanecer y el atardecer, con un ranking de ciudades, mapas de distribución de la probabilidad y otras propiedades útiles para la detección. 
  
 Hay dos estimaciones, que responden a preguntas distintas:
  
@@ -84,20 +81,19 @@ El modelo estima **qué tan favorables** son las condiciones para el arrebol dad
 
 ---
 
-### 1.3 ¿Para qué podría servir?
+## 1.3 ¿Para qué podría servir?
 
-El arrebol goza de cierta popularidad entre las multitudes. Existe gente interesada en él por motivos muy distintos, principalmente solo por la experiencia, como para captura audiovisual. Préboles ayuda en la detección del fenómeno, por ende ayuda en la logística: planificación de recursos, desplazamiento a un lugar de observación, etc.
+El arrebol goza de cierta popularidad entre las multitudes. Existe gente interesada en él por motivos diversos, principalmente solo por la experiencia, como para captura audiovisual. Préboles ayuda en la detección del fenómeno, por ende ayuda en la logística: planificación de recursos, desplazamiento a un lugar de observación, etc.
 
 También, Préboles posee valor pedagógico, dado que la gente ve aplicado el método científico ante un fenómeno tan cotidiano de la experiencia humana. Muchas personas no saben que el fenómeno tiene nombre, y la cara se les ilumina ante la predicción del color de las nubes. Ese es un momento que pocas veces es posible generar en ciencias físicas. Si ese momento es administrado correctamente, elementos de física, geometría, cálculo y análisis de datos pueden ser presentados como elementos constructores de la realidad. 
 
-Finalmente, y no menos importante: es un fenómeno bonito e interesante. Hay valor científico en predecir y señalar cuándo ocurrirá algo hermoso, particularmente cuando hay luz involucrada, un forma transferencia tecnológica de la astrofísica a la observación de nubes. Chile tiene una geografía privilegiada para la ciencia, es necesario realizar esfuerzos en explorar las posibilidades, y así poder ser consientes que somos parte de algo más grande, a lo menos, dos veces al día; y que nacimos en un lugar 
+Finalmente, y no menos importante: es un fenómeno bonito e interesante. Hay valor científico en predecir y señalar cuándo ocurrirá algo hermoso, particularmente cuando hay luz involucrada; una forma transferencia tecnológica de la astrofísica a la observación de nubes. Chile tiene una geografía privilegiada para la ciencia, es necesario realizar esfuerzos en explorar las posibilidades, y así poder ser consientes que somos parte de algo más grande, a lo menos, dos veces al día; y que nacimos en un lugar realmente privilegiado del mundo.  
 
 ---
 
-## 2. Visualizador de datos
+# 2. Visualizador de datos
 
-
-### 2.1 El perfil metereológico
+## 2.1 El perfil metereológico
  
 Modelo local: 
 
@@ -116,9 +112,18 @@ Modelo local:
 </table>
 </p>
 
+## 2.2 El ranking de ciudades 
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/nicomedinap/preboles.github.io/refs/heads/main/Documentacion/Clasificacion/Preboles_caracteristicas2.png" width="60%" >
+</p>
 
 
 
+## 2.3 Capas, topografía y curvatura
+
+
+# 3 Modelo Local
 
 
 <details>
@@ -129,8 +134,16 @@ Modelo local:
 </details>
 
 
+# 4 Modelo óptico
+
+## 4.1 Rayos: refracción y bloqueo](#21-los-rayos-refracción-y-bloqueo-por-el-terreno)
+## 4.2 Nubes y atmósfera](#22-lo-que-pierde-la-luz-en-el-camino-nubes-y-atmósfera)
+## 4.3 Suma angular](#24-sumar-sobre-los-ángulos-de-visión)
+## 4.4 Índice Q](#25-de-la-intensidad-al-índice-q)
+## 4.5 Color rojo](#26-mirando-el-color-rojo)
 
 
+# 5. Clasificación
 
 ## Fuentes de información
 
