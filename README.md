@@ -93,7 +93,19 @@ Finalmente, y no menos importante: es un fenómeno bonito e interesante. Hay val
 
 # 2. Visualizador de datos
 
+Hasta el 2025, sin duda sabía la existencia de grades bases de datos metereológicos, pero no había ninguna configuración mental personal que requiriera de aquellos datos. Según Wikipedia, en 1950 se funda la Organización Metereológica mundial, y antes de eso, fue fundada la Organización Metereológica Internacional, fundada en 1873. Ya en aquellos tiempos se entendía la importancia de la cooperación científica para el entendimiento del clima. En más de 100 años, han existido avances importantísimos en la comprensión del clima, y eso también alimenta los *surveys* dedicados para la captura de datos. 
+
+Más de 100 años de esfuerzo y cooperación científica han hecho emerger bases de datos abiertas, como **Open-meteo**, la principal fuente de información de Préboles. Por lo tanto, el desarrollo de la plataforma ha sido orientado a utilizar los datos extraído de Open-meteo, con el fin de construir representaciones visuales de la información obtenida, como también su análisis con el fin de predecir el Arrebol.
+
+Principalmente, los datos que se obtienen caracterizan la distribución de nubes bajas, medias y altas, y sus propiedades físicas, tales como su altura, velocidad, el porcentaje de cobertura de nubes, dada la grilla de valores de Open meteo, la cual tiene una resolución espacial de 11x11 km. Entonces, es importante visualizar esta información de forma anema para su entendimiento.
+
 ## 2.1 El perfil metereológico
+
+*Por simplicidad, siempre se hablará del arrebol de la tarde, pero el del amanecer se modela de la misma forma*
+
+Si queremos predecir el arrebol dadas unas coordenadas geográficas, consultamos a Open-meteo por la distribución de nubes a lo largo del día, y luego se calcula la hora en la cual ocurrirá la puesta de sol. Entonces, se considera la distribución de nubes a esa hora. 
+
+SERIE DE TIEMPO DE NUBES POR CIUDAD
  
 Modelo local: 
 
@@ -113,6 +125,11 @@ Modelo local:
 </p>
 
 ## 2.2 El ranking de ciudades 
+
+Cuando apareció el concepto de **Modelo Local**, fue preguntándome cuál sería la ciudad con más arreboles de Chile. 
+
+
+La incorporación de registros audiovisuales pueden aportar información crítica, y su automatización, en estos tiempo, no es sólo posible, sino que necesaria. Cuando el modelo óptico 
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/nicomedinap/preboles.github.io/refs/heads/main/Documentacion/Clasificacion/Preboles_caracteristicas2.png" width="60%" >
@@ -136,22 +153,27 @@ Modelo local:
 
 # 4 Modelo óptico
 
-## 4.1 Rayos: refracción y bloqueo](#21-los-rayos-refracción-y-bloqueo-por-el-terreno)
-## 4.2 Nubes y atmósfera](#22-lo-que-pierde-la-luz-en-el-camino-nubes-y-atmósfera)
-## 4.3 Suma angular](#24-sumar-sobre-los-ángulos-de-visión)
-## 4.4 Índice Q](#25-de-la-intensidad-al-índice-q)
-## 4.5 Color rojo](#26-mirando-el-color-rojo)
+## 4.1 Rayos: refracción y bloqueo
 
+
+## 4.2 Nubes y atmósfera
+
+
+## 4.3 Suma angular
+
+
+## 4.4 Índice Q
+
+## 4.5 Color rojo
+
+
+---
 
 # 5. Clasificación
 
 ## Fuentes de información
 
 En un principio, constaba sólo de mi observación a través de diferentes ciudades. Por cosas de la vida, me tocaba viajar por diferentes ciudades de Chile e iba registrando las fechas de las tardes en las que me encontraba con un arrebol. Con el paso del tiempo, empecé a considerar la observación de cámaras en vivo que emiten a lo largo de Chile, y con eso sistematizar la recolección de información.
-
-Cuando apareció el concepto de **Modelo de predicción Local**, fue preguntándome cuál sería la ciudad con más arreboles de Chile. La incorporación de registros audiovisuales pueden aportar información crítica, y su automatización, en estos tiempo, no es sólo posible, sino que necesaria. Cuando el modelo óptico 
-
-Open-Meteo es, por excelencia, la fuente principal de datos metereológicos, que se pueden consultar de forma gratuita. Hasta el 2025, sin duda sabía la existencia de grandes bases de datos metereológicos, pero no había ninguna configuración mental personal que requiriera de aquellos datos. En ese momento, me di cuenta que si yo pude desarrollar un método para predecir con cierto éxito, cláramente podría diseñar un sistema básico para que lo hiciera por mi, sin tener que estar en el lugar para hacer una predicción. 
 
 Con la primera versión de préboles, que ahora yo llamo el **modelo local** considebara que el arrebol sólo dependía de las nubes que estaban diréctamente por sobre nuestras cabezas, las cuales, dada la grílla de Open-Meteo, era una superficie alrededor de 100 km al cuadrado (11x11 km). Para mi, esto era suficiente. 
 
