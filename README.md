@@ -165,6 +165,11 @@ La incorporación de registros audiovisuales pueden aportar información crític
 
 ### 2.3 Capas, topografía y curvatura
 
+Las nubes no están todas a la misma altura, y eso importa. Las nubes altas (en el modelo, una banda cerca de 7–7,5 km) son las que alcanzan a recibir luz roja cuando el Sol ya se fue. Las medias y bajas pueden bloquear o atenuar ese camino de luz.
+
+Además, la Tierra es curva: a una distancia $d$ del observador, el suelo "baja" aproximadamente $d^2/(2R)$. Eso significa que una nube a cierta distancia puede estar por encima del horizonte local, o no. Con la visualización de corte transversal se ve esto de forma directa: el observador, el Sol, las capas de nubes y la curvatura en un solo dibujo.
+
+
 
 # 3 Modelo Local
 
