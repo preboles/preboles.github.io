@@ -35,7 +35,7 @@ Si quieres saber más, la documentación sigue:
 4. **[Clasificación](#3-clasificación)**
    - [4.1 Episodio Q(α)](#31-un-arrebol-es-un-episodio-qα)
    - [4.2 Local vs. óptico](#32-modelo-local-y-modelo-óptico-o-cómo-usar-la-diferencia-como-diagnóstico)
-5. **[Oportunidad pedagógica]**
+5. **[Oportunidad pedagógica]**(#5-Oportunidad)
    - [5.1 Escala de tiempo del fenómieno]()
    - [5.2 Visualizando la física]
    - [5.3 Las implicancias de las predicciones: pensamiento crítico]
@@ -50,7 +50,7 @@ Estos conocimientos naturales fueron utilizados, en ese entonces, para salir pas
 
 Así nació Preboles: Predictor de arreboles. Más evidencia aún de que el ocio es fundamental para nuestras vidas.
 
-## 1.1 ¿Qué es el arrebol?
+### 1.1 ¿Qué es el arrebol?
 
 El arrebol ocurre cuando una fracción de luz roja del sol interactúa con las nubes, coloreandolas de una paleta de colores cálidos. Cuando las nubes están pintadas, se dice que están *arreboladas*. La palabra arrebol proviene del latín rubor ("enrojecimiento" o "rojez") o rubeus ("rojizo"), a través de formas relacionadas con el enrojecimiento. En inglés, los conceptos pueden ser buscados como afterglow. La RAE (https://dle.rae.es/arrebol) lo define de la siguiente forma:
 
@@ -65,7 +65,7 @@ El arrebol ocurre cuando una fracción de luz roja del sol interactúa con las n
 
 Sin duda una definición que considera por completo el avistamiento de nubes rojas al atardecer. Pero en la práctica, el concepto de arrebol es usado para englobar un grupo de fenómenos ópticos-atmosféricos que ocurren en el amanecer o atardecer, como por ejemplo los rayos crepusculares. Para nuestros propósitos, el arrebol será la radiación percibida del sol, especialmente la luz roja, producto de la interacción de algún tipo de nube. Aún así, yo creo que esta definición es insuficiente o incompleta para poder hablar o describir el conjunto de fenómenos físicos que ocurren en el Arrebol, es necesario definir de mejor manera el concepto, recolectando y observando información de forma sistemática para su real caracterización. 
 
-## 1.2 Características de Préboles
+### 1.2 Características de Préboles
 
 Préboles es una aplicación web que utiliza datos meteorológicos y, dadas unas coordenadas, realiza una estimación de la ocurrencia del arrebol según uno de los métodos disponibles. Está escrita en JavaScript, usa [Open-Meteo](https://open-meteo.com) como fuente de datos meteorológicos principal. SunCalc para la posición y la hora de salida y puesta del Sol. Entrega una probabilidad para ciudades y observatorios de Chile, para el amanecer y el atardecer, con un ranking de ciudades, mapas de distribución de la probabilidad y otras propiedades útiles para la detección. 
  
@@ -81,7 +81,7 @@ El modelo estima **qué tan favorables** son las condiciones para el arrebol dad
 
 ---
 
-## 1.3 ¿Para qué podría servir?
+### 1.3 ¿Para qué podría servir?
 
 El arrebol goza de cierta popularidad entre las multitudes. Existe gente interesada en él por motivos diversos, principalmente solo por la experiencia, como para captura audiovisual. Préboles ayuda en la detección del fenómeno, por ende ayuda en la logística: planificación de recursos, desplazamiento a un lugar de observación, etc.
 
@@ -99,11 +99,37 @@ Más de 100 años de esfuerzo y cooperación científica han hecho emerger bases
 
 Principalmente, los datos que se obtienen caracterizan la distribución de nubes bajas, medias y altas, y sus propiedades físicas, tales como su altura, velocidad, el porcentaje de cobertura de nubes, dada la grilla de valores de Open meteo, la cual tiene una resolución espacial de 11x11 km. Entonces, es importante visualizar esta información de forma anema para su entendimiento.
 
-## 2.1 El perfil metereológico
+### 2.1 El perfil metereológico
 
 *Por simplicidad, siempre se hablará del arrebol de la tarde, pero el del amanecer se modela de la misma forma*
+Si queremos predecir el arrebol en unas coordenadas geográficas dadas, consultamos a Open-Meteo la distribución de nubes a lo largo del día y calculamos la hora en que ocurrirá la puesta de Sol. Luego consideramos la distribución de nubes a esa hora.
 
-Si queremos predecir el arrebol dadas unas coordenadas geográficas, consultamos a Open-meteo por la distribución de nubes a lo largo del día, y luego se calcula la hora en la cual ocurrirá la puesta de sol. Entonces, se considera la distribución de nubes a esa hora. 
+Podemos entonces definir el **perfil meteorológico** como un conjunto de puntos $i=1,\ldots,N$, donde cada punto es un arreglo de valores:
+
+$$
+P_i=(d_i,\phi_i,\lambda_i,z_i,C_{{\rm low},i},C_{{\rm mid},i},C_{{\rm high},i},T_{{\rm air},i},p_i,\mathrm{RH}_i,SW_i)
+$$
+
+donde:
+
+| Símbolo | Significado |
+|---|---|
+| $d_i$ | distancia desde el observador |
+| $\phi_i,\ \lambda_i$ | latitud y longitud |
+| $z_i$ | altura del terreno |
+| $C_{{\rm low},i},\ C_{{\rm mid},i},\ C_{{\rm high},i}$ | cobertura de nubes bajas, medias y altas |
+| $T_{{\rm air},i}$ | temperatura del aire |
+| $p_i$ | presión |
+| $\mathrm{RH}_i$ | humedad relativa |
+| $SW_i$ | radiación de onda corta |
+
+El primer punto, $i=1$, corresponde a la posición del observador, por lo que $d_1=0$.
+
+El **modelo local** utiliza solo este punto, $P_1$. El **modelo óptico**, en cambio, avanza desde el observador en la dirección del acimut solar $A$ y consulta la meteorología en cada punto del camino. Si los puntos están separados por un paso constante $\Delta s$, la distancia de cada uno es
+
+$$
+d_i=(i-1)\,\Delta s,\qquad i=1,\ldots,N
+$$
 
 SERIE DE TIEMPO DE NUBES POR CIUDAD
  
@@ -124,7 +150,7 @@ Modelo local:
 </table>
 </p>
 
-## 2.2 El ranking de ciudades 
+### 2.2 El ranking de ciudades 
 
 Cuando apareció el concepto de **Modelo Local**, fue preguntándome cuál sería la ciudad con más arreboles de Chile. 
 
@@ -137,11 +163,16 @@ La incorporación de registros audiovisuales pueden aportar información crític
 
 
 
-## 2.3 Capas, topografía y curvatura
+### 2.3 Capas, topografía y curvatura
 
 
 # 3 Modelo Local
 
+El modelo local es una suma logística: combina factores $\varphi_k$, cada uno entre 0 y 1, con pesos $w_k$ y un sesgo $b$:
+
+$$ P_{\rm local}=\sigma(z),\qquad \sigma(z)=\frac{1}{1+e^{-z}},\qquad z=b+\sum_kw_k\,\varphi_k. $$
+
+Los factores que tengo documentados son:
 
 <details>
 <summary>🧮 Demostración de cálculos (clic para expandir)</summary>
