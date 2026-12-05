@@ -107,21 +107,21 @@ Si queremos predecir el arrebol en unas coordenadas geográficas dadas, consulta
 Podemos entonces definir el **perfil meteorológico** como un conjunto de puntos $i=1,\ldots,N$, donde cada punto es un arreglo de valores:
 
 $$
-P_i=(d_i,\phi_i,\lambda_i,z_i,C_{{\rm low},i},C_{{\rm mid},i},C_{{\rm high},i},T_{{\rm air},i},p_i,\mathrm{RH}_i,SW_i)
+P_i=(d_i,\phi_i,\lambda_i, z_i, C_i^{\rm BAJAS},C_i^{\rm MEDIAS},C_i^{\rm ALTAS},T_{{\rm ambiente},i},p_i,H_i,SW_i)
 $$
 
 donde:
 
-| Símbolo | Significado |
-|---|---|
-| $d_i$ | distancia desde el observador |
-| $\phi_i,\ \lambda_i$ | latitud y longitud |
-| $z_i$ | altura del terreno |
-| $C_{{\rm low},i},\ C_{{\rm mid},i},\ C_{{\rm high},i}$ | cobertura de nubes bajas, medias y altas |
-| $T_{{\rm air},i}$ | temperatura del aire |
-| $p_i$ | presión |
-| $\mathrm{RH}_i$ | humedad relativa |
-| $SW_i$ | radiación de onda corta |
+| Símbolo | Significado | Unidad |
+|---|---|---|
+| $d_i$ | distancia desde el observador | Km |
+| $\phi_i,\ \lambda_i$ | latitud y longitud | grados |
+| $z_i$ | altura del terreno | km | 
+| $C_i^{\rm BAJAS},\ C_i^{\rm MEDIAS},\ C_i^{\rm ALTAS}$ | cobertura de nubes bajas, medias y altas | % |
+| $T_i^{\rm ambiente}$ | temperatura del aire | Celcius | 
+| $p_i$ | presión | Bares |
+| $H_i$ | humedad relativa | % |
+| $SW_i$ | radiación de onda corta | $\frac{W}{m^2}$ |
 
 El primer punto, $i=1$, corresponde a la posición del observador, por lo que $d_1=0$. El **modelo local** utiliza solo este punto, $P_1$, es decir, sólo utilizamos la información metereológica proyectada sobre el observador. El **modelo óptico**, en cambio, avanza desde el observador en la dirección del acimut solar $A$ y consulta la meteorología en cada punto del camino. Si los puntos están separados por un paso constante $\Delta s$, la distancia de cada uno es
 
@@ -154,8 +154,6 @@ Modelo local:
 
 Cuando apareció el concepto de **Modelo Local**, fue preguntándome cuál sería la ciudad con más arreboles de Chile. 
 
-
-La incorporación de registros audiovisuales pueden aportar información crítica, y su automatización, en estos tiempo, no es sólo posible, sino que necesaria. Cuando el modelo óptico 
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/nicomedinap/preboles.github.io/refs/heads/main/Documentacion/Clasificacion/Preboles_caracteristicas2.png" width="60%" >
