@@ -123,13 +123,13 @@ donde:
 | $\mathrm{RH}_i$ | humedad relativa |
 | $SW_i$ | radiación de onda corta |
 
-El primer punto, $i=1$, corresponde a la posición del observador, por lo que $d_1=0$.
-
-El **modelo local** utiliza solo este punto, $P_1$. El **modelo óptico**, en cambio, avanza desde el observador en la dirección del acimut solar $A$ y consulta la meteorología en cada punto del camino. Si los puntos están separados por un paso constante $\Delta s$, la distancia de cada uno es
+El primer punto, $i=1$, corresponde a la posición del observador, por lo que $d_1=0$. El **modelo local** utiliza solo este punto, $P_1$, es decir, sólo utilizamos la información metereológica proyectada sobre el observador. El **modelo óptico**, en cambio, avanza desde el observador en la dirección del acimut solar $A$ y consulta la meteorología en cada punto del camino. Si los puntos están separados por un paso constante $\Delta s$, la distancia de cada uno es
 
 $$
-d_i=(i-1)\,\Delta s,\qquad i=1,\ldots,N
+d_i=(i-1)\ \Delta s,\qquad i=1,\ldots,N
 $$
+
+donde se cumple que d_1 = (1-1)\Delta s = 0.
 
 SERIE DE TIEMPO DE NUBES POR CIUDAD
  
@@ -169,22 +169,42 @@ Las nubes no están todas a la misma altura, y eso importa. Las nubes altas (en 
 
 Además, la Tierra es curva: a una distancia $d$ del observador, el suelo "baja" aproximadamente $d^2/(2R)$. Eso significa que una nube a cierta distancia puede estar por encima del horizonte local, o no. Con la visualización de corte transversal se ve esto de forma directa: el observador, el Sol, las capas de nubes y la curvatura en un solo dibujo.
 
-
-
-# 3 Modelo Local
-
-El modelo local es una suma logística: combina factores $\varphi_k$, cada uno entre 0 y 1, con pesos $w_k$ y un sesgo $b$:
-
-$$ P_{\rm local}=\sigma(z),\qquad \sigma(z)=\frac{1}{1+e^{-z}},\qquad z=b+\sum_kw_k\,\varphi_k. $$
-
-Los factores que tengo documentados son:
-
 <details>
 <summary>🧮 Demostración de cálculos (clic para expandir)</summary>
 
 👉 [Ver demo interactiva](https://nicomedinap.github.io/preboles.github.io/)
 
 </details>
+
+# 3 Modelo Local
+
+Modelo plénamente basado en experiencia y datos. Trata de estimar la ocurrencia del arrebol dados los datos metereológicos locales.
+
+Para describir el arrebol con un modelo probabilistico, primero hay que asumir que el fenómeno arrebol es binario, es decir, puede haber arrebol, o no haber arrebol. Para que exista un arrebol, hay ciertas variables atmosféricas que deben coincidir desde donde el observador contemplará el fenómeno, como por ejemplo la presencia o falta de algunas nubes o la visibilidad hacia la dirección del sol. Entonces, necesitamos un estadístico que pueda describir la probabilidad de ocurrencia (ocurre/no ocurre, verdadero/falso, 0/1, etc) de un fenómeno dada la información que tenemos sobre él. Esta es (casi) la definición de una regresión logística. Básicamente es una regresión normal (la suma ponderada de la información disponible), la unidad base de las redes neuronales clásicas. La regresión logística se define de la siguiente forma:
+
+$$
+\displaystyle p(\vec{x})={\frac {1}{1+e^{-f(\vec{x}) }}},
+$$
+
+donde la probabilidad es un numero real, y está contenida en el intervalo $0&lt;p(\vec{x})&lt;1$. La probabilidad depende del vector $\vec{x}=(x_1, x_2, \cdots, x_n)$, el cual contiene la información que hemos recolectado del arrebol, y $f(\vec{x})$ es una función lineal que depende de la información del fenómeno. Si definimos $f(\vec{x})$ de la forma:
+
+$$
+f(\vec{x})= \beta_{0}+\beta_{1}x_{1}+\beta_{2}x_{2}+\cdots +\beta_{n}x_{n} = \beta_{0} + \sum_{i=1}^n \beta_{i}x_{i},
+$$
+
+donde el set de valores $\beta_i =\{ \beta_0,\beta_1,...\beta_n \}$ es un arreglo de $n+1$ pesos o factores ponderantes del vecto de características $\vec{x}$. Considerando notación vectorial:
+
+$$
+\Rightarrow f(\vec{x})= \beta_{0} + \vec{\beta}\cdot \vec{x},
+$$
+
+es decir, si determinamos los $n+1$ parámetros o pesos $\vec{\beta}$, podremos obtener la contribución de cada factor climático (o características) $\vec{x}$ por las cuales ocurre un arrebol. Si tenemos todo lo anterior, una predicción podría ser realizada. Finalmente, nuestro modelo probabilistico es:
+
+$$
+\displaystyle p(\vec{x})=\frac{1}{1+\exp{ \left( -\left( \beta_{0} + \vec{\beta}\cdot \vec{x} \right) \right)}}.
+$$
+
+¿Cómo obtener el set de valores $\beta_i$? Éstos pueden ser obtenidos a través de métodos de ajustes estádisticos (como míminos cuadrados o métodos de máxima verosimilitud) si tenemos una base de datos con la qué consultar.
 
 
 # 4 Modelo óptico
