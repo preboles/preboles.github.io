@@ -67,21 +67,24 @@ Sin duda una definición que considera por completo el avistamiento de nubes roj
 
 ### 1.2 Características de Préboles
 
-Préboles es una aplicación web que utiliza datos meteorológicos y, dadas unas coordenadas, realiza una estimación de la ocurrencia del arrebol según uno de los métodos disponibles. Está escrita en JavaScript, usa [Open-Meteo](https://open-meteo.com) como fuente de datos meteorológicos principal. SunCalc para la posición y la hora de salida y puesta del Sol. Entrega una probabilidad para ciudades y observatorios de Chile, para el amanecer y el atardecer, con un ranking de ciudades, mapas de distribución de la probabilidad y otras propiedades útiles para la detección. 
- 
-Hay dos estimaciones, que responden a preguntas distintas:
+Préboles es una aplicación web que utiliza datos meteorológicos y, dadas unas coordenadas, realiza una estimación de la ocurrencia del arrebol según uno de los métodos disponibles. Está escrita en JavaScript, usa [Open-Meteo](https://open-meteo.com) como fuente de datos meteorológicos principal. SunCalc para la posición y la hora de salida y puesta del Sol. Entrega una estimación de ocurrencia para ciudades y observatorios de Chile, para el amanecer y el atardecer, con un ranking de ciudades, mapas de distribución de la probabilidad y otras propiedades útiles para la detección. 
+
+Para describir el arrebol con un modelo probabilistico, primero hay que asumir que el fenómeno arrebol es binario, es decir, puede haber arrebol, o no haber arrebol. Para que exista un arrebol, hay ciertas variables atmosféricas que deben coincidir desde donde el observador contemplará el fenómeno, como por ejemplo la presencia o falta de algunas nubes o la visibilidad hacia la dirección del sol. Entonces, necesitamos un estadístico que pueda describir la probabilidad de ocurrencia (ocurre/no ocurre, verdadero/falso, 0/1, etc) de un fenómeno dada la información que tenemos sobre él. 
+
+Siguiendo esta línea argumentativa, hay dos estimaciones, que responden a preguntas distintas:
  
 - **Modelo local** $P_{\rm local}$: usa las condiciones sobre la cabeza del observador (nubosidad por capa, elevación solar, humedad, radiación, viento en altura). Todas las variables se interpolan al instante del arrebol, estimado para las nubes altas, cuando el angulo Solar $\alpha$ está a $-2^\circ$ de elevación. Es un modelo "experto", basado en datos y experiencia. Se basa en una suma logística de la información disponible. 
 - **Modelo óptico** $P_{\rm óptico}$: Extensión natural del modelo anterior, incluyendo física óptica y geometría. Sigue la luz desde el Sol hasta el observador, a través de la atmósfera y de las nubes que hay lejos, en la dirección del Sol. En términos simbólicos, podemos representar la ruta de la luz como
 
-$$ \text{Sol}\longrightarrow\text{atmósfera}\longrightarrow \text{nube}\longrightarrow\text{atmósfera}\longrightarrow\text{observador} 
+$$ 
+\text{Sol}\longrightarrow\text{atmósfera}\longrightarrow \text{nube}\longrightarrow\text{atmósfera}\longrightarrow\text{observador} 
 $$
 
 El modelo estima **qué tan favorables** son las condiciones para el arrebol dadas las coordenadas geográficas. Préboles no estima una "probabilidad calibrada", para eso es necesario tener una base de datos con la que contrastar, pero esa es una de las líneas de desarrollo del proyecto. 
 
 ---
 
-### 1.3 ¿Para qué podría servir?
+### 1.4 ¿Para qué podría servir?
 
 El arrebol goza de cierta popularidad entre las multitudes. Existe gente interesada en él por motivos diversos, principalmente solo por la experiencia, como para captura audiovisual. Préboles ayuda en la detección del fenómeno, por ende ayuda en la logística: planificación de recursos, desplazamiento a un lugar de observación, etc.
 
@@ -90,8 +93,7 @@ También, Préboles posee valor pedagógico, dado que la gente ve aplicado el m�
 Finalmente, y no menos importante: es un fenómeno bonito e interesante. Hay valor científico en predecir y señalar cuándo ocurrirá algo hermoso, particularmente cuando hay luz involucrada; una forma transferencia tecnológica de la astrofísica a la observación de nubes. Chile tiene una geografía privilegiada para la ciencia, es necesario realizar esfuerzos en explorar las posibilidades, y así poder ser consientes que somos parte de algo más grande, a lo menos, dos veces al día; y que nacimos en un lugar realmente privilegiado del mundo.  
 
 ---
-
-# 2. Visualizador de datos
+# 2. Gestión y visualización de datos metereológicos
 
 Hasta el 2025, sin duda sabía la existencia de grades bases de datos metereológicos, pero no había ninguna configuración mental personal que requiriera de aquellos datos. Según Wikipedia, en 1950 se funda la Organización Metereológica mundial, y antes de eso, fue fundada la Organización Metereológica Internacional, fundada en 1873. Ya en aquellos tiempos se entendía la importancia de la cooperación científica para el entendimiento del clima. En más de 100 años, han existido avances importantísimos en la comprensión del clima, y eso también alimenta los *surveys* dedicados para la captura de datos. 
 
@@ -99,12 +101,58 @@ Más de 100 años de esfuerzo y cooperación científica han hecho emerger bases
 
 Principalmente, los datos que se obtienen caracterizan la distribución de nubes bajas, medias y altas, y sus propiedades físicas, tales como su altura, velocidad, el porcentaje de cobertura de nubes, dada la grilla de valores de Open meteo, la cual tiene una resolución espacial de 11x11 km. Entonces, es importante visualizar esta información de forma anema para su entendimiento.
 
-### 2.1 El perfil metereológico
+
+## Reportes por ciudad 
+
+Información por ciudad
+<p align="center">
+<table>
+  <tr>
+    <td align="center">
+      <img src="https://raw.githubusercontent.com/nicomedinap/preboles.github.io/refs/heads/main/Documentacion/Clasificacion/Preboles_caracteristicas1.png" width="460"><br>
+      <sub>Información disponible para caada ciudad. En este caso, Punta Arenas</sub>
+    </td>
+    <td align="center">
+      <img src="https://raw.githubusercontent.com/nicomedinap/preboles.github.io/refs/heads/main/Documentacion/Clasificacion/Preboles_caracteristicas2.png" width="300"><br>
+      <sub>Ranking de ciudades con mejores condiciones para la ocurrencia del arrebol al atardecer</sub>
+    </td>
+  </tr>
+</table>
+</p>
+
+
+
+Serie de tiempo:
+<p align="center">
+  <img src="https://raw.githubusercontent.com/nicomedinap/preboles.github.io/refs/heads/main/Documentacion/Clasificacion/Preboles_caracteristicas2.png" width="50%" >
+</p>
+
+
+
+
+### 2.2 El ranking de ciudades 
+
+Cuando apareció el concepto de **Modelo Local**, fue preguntándome cuál sería la ciudad con más arreboles de Chile. 
+
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/nicomedinap/preboles.github.io/refs/heads/main/Documentacion/Clasificacion/Preboles_caracteristicas2.png" width="50%" >
+</p>
+
+
+
+
+# 3 Modelos de predicción, y el modelo local
+
+
+
+### 3.1 El perfil metereológico
 
 *Por simplicidad, siempre se hablará del arrebol de la tarde, pero el del amanecer se modela de la misma forma*
-Si queremos predecir el arrebol en unas coordenadas geográficas dadas, consultamos a Open-Meteo la distribución de nubes a lo largo del día y calculamos la hora en que ocurrirá la puesta de Sol. Luego consideramos la distribución de nubes a esa hora.
 
-Podemos entonces definir el **perfil meteorológico** como un conjunto de puntos $i=1,\ldots,N$, donde cada punto es un arreglo de valores:
+Si queremos predecir el arrebol en unas coordenadas geográficas dadas (latitud, longuitud) = $(\phi, \lambda)$, consultamos a Open-Meteo la distribución de nubes a lo largo del día y calculamos la hora en que ocurrirá la puesta de Sol. Luego consideramos la distribución de nubes a esa hora.
+
+Podemos entonces definir el **perfil meteorológico** P_i como un conjunto de puntos $i=1,\ldots,N$, donde cada punto es un arreglo de valores:
 
 $$
 P_i=(d_i,\phi_i,\lambda_i, z_i, C_i^{\rm BAJAS},C_i^{\rm MEDIAS},C_i^{\rm ALTAS},T_{{\rm ambiente},i},p_i,H_i,SW_i)
@@ -121,7 +169,7 @@ donde:
 | $T_i^{\rm ambiente}$ | temperatura del aire | Celcius | 
 | $p_i$ | presión | Bares |
 | $H_i$ | humedad relativa | % |
-| $SW_i$ | radiación de onda corta | $\frac{W}{m^2}$ |
+| $SW_i$ | radiación de onda corta (o *Short wavelength*) | $\frac{W}{m^2}$ |
 
 El primer punto, $i=1$, corresponde a la posición del observador, por lo que $d_1=0$. El **modelo local** utiliza solo este punto, $P_1$, es decir, sólo utilizamos la información metereológica proyectada sobre el observador. El **modelo óptico**, en cambio, avanza desde el observador en la dirección del acimut solar $A$ y consulta la meteorología en cada punto del camino. Si los puntos están separados por un paso constante $\Delta s$, la distancia de cada uno es
 
@@ -129,56 +177,17 @@ $$
 d_i=(i-1)\ \Delta s,\qquad i=1,\ldots,N
 $$
 
-donde se cumple que d_1 = (1-1)\Delta s = 0.
-
-SERIE DE TIEMPO DE NUBES POR CIUDAD
- 
-Modelo local: 
-
-<p align="center">
-<table>
-  <tr>
-    <td align="center">
-      <img src="https://raw.githubusercontent.com/nicomedinap/preboles.github.io/refs/heads/main/Documentacion/Clasificacion/Preboles_caracteristicas1.png" width="460"><br>
-      <sub>Información disponible para caada ciudad. En este caso, Punta Arenas</sub>
-    </td>
-    <td align="center">
-      <img src="https://raw.githubusercontent.com/nicomedinap/preboles.github.io/refs/heads/main/Documentacion/Clasificacion/Preboles_caracteristicas2.png" width="300"><br>
-      <sub>Ranking de ciudades con mejores condiciones para la ocurrencia del arrebol al atardecer</sub>
-    </td>
-  </tr>
-</table>
-</p>
-
-### 2.2 El ranking de ciudades 
-
-Cuando apareció el concepto de **Modelo Local**, fue preguntándome cuál sería la ciudad con más arreboles de Chile. 
-
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/nicomedinap/preboles.github.io/refs/heads/main/Documentacion/Clasificacion/Preboles_caracteristicas2.png" width="60%" >
-</p>
+donde se cumple que d_1 = (1-1)\Delta s = 0. 
 
 
 
-### 2.3 Capas, topografía y curvatura
+3.2 El modelo local
 
-Las nubes no están todas a la misma altura, y eso importa. Las nubes altas (en el modelo, una banda cerca de 7–7,5 km) son las que alcanzan a recibir luz roja cuando el Sol ya se fue. Las medias y bajas pueden bloquear o atenuar ese camino de luz.
+Modelo basado en un "modelo experto" (una forma elegande de decir "al ojo"). es decir, en base a la  experiencia y datos. Trata de estimar la ocurrencia del arrebol dados los datos metereológicos locales, asumiendo que es posible sólo al considerar la metereología local. 
 
-Además, la Tierra es curva: a una distancia $d$ del observador, el suelo "baja" aproximadamente $d^2/(2R)$. Eso significa que una nube a cierta distancia puede estar por encima del horizonte local, o no. Con la visualización de corte transversal se ve esto de forma directa: el observador, el Sol, las capas de nubes y la curvatura en un solo dibujo.
 
-<details>
-<summary>🧮 Demostración de cálculos (clic para expandir)</summary>
 
-👉 [Ver demo interactiva](https://nicomedinap.github.io/preboles.github.io/)
-
-</details>
-
-# 3 Modelo Local
-
-Modelo plénamente basado en experiencia y datos. Trata de estimar la ocurrencia del arrebol dados los datos metereológicos locales.
-
-Para describir el arrebol con un modelo probabilistico, primero hay que asumir que el fenómeno arrebol es binario, es decir, puede haber arrebol, o no haber arrebol. Para que exista un arrebol, hay ciertas variables atmosféricas que deben coincidir desde donde el observador contemplará el fenómeno, como por ejemplo la presencia o falta de algunas nubes o la visibilidad hacia la dirección del sol. Entonces, necesitamos un estadístico que pueda describir la probabilidad de ocurrencia (ocurre/no ocurre, verdadero/falso, 0/1, etc) de un fenómeno dada la información que tenemos sobre él. Esta es (casi) la definición de una regresión logística. Básicamente es una regresión normal (la suma ponderada de la información disponible), la unidad base de las redes neuronales clásicas. La regresión logística se define de la siguiente forma:
+Esta es (casi) la definición de una regresión logística. Básicamente es una regresión normal (la suma ponderada de la información disponible), la unidad base de las redes neuronales clásicas. La regresión logística se define de la siguiente forma:
 
 $$
 \displaystyle p(\vec{x})={\frac {1}{1+e^{-f(\vec{x}) }}},
@@ -205,18 +214,133 @@ $$
 ¿Cómo obtener el set de valores $\beta_i$? Éstos pueden ser obtenidos a través de métodos de ajustes estádisticos (como míminos cuadrados o métodos de máxima verosimilitud) si tenemos una base de datos con la qué consultar.
 
 
-# 4 Modelo óptico
 
-## 4.1 Rayos: refracción y bloqueo
+## 3.3 Oportunidades y cambio de paradigma 
+Éste es el modelo publicado el 20 de Diciembre del 2025. 
 
 
-## 4.2 Nubes y atmósfera
 
+
+
+## 4 El Modelo óptico
+
+El modelo óptico combina geometría esférica, un perfil atmosférico simplificado, trazado de rayos, transmisión por nubes, atenuación espectral y funciones de fase distintas por capa. Su ventaja principal frente al **modelo local** $P_{\rm local}$ es que incorpora la posición de las nubes en la dirección solar y la visibilidad entre las nubes y el observador.
+
+Para poder construir la física y el proceso anterior, las siguiente suposiciones fueron tomadas en cuenta:
+
+1. El problema es bidimensional. Se trabaja con un "corte vertical" a lo largo del acimut del Sol. Se supone que las nubes no cambian en la dirección transversal.
+2. La cobertura nubosa es un medio parcialmente opaco. Una cobertura de 40% no se modela como "nubes sueltas" con huecos entre ellas, sino como una capa de espesor fijo que atenúa una fracción  $c_\kappa$ de la luz en cada celda atravesada.
+3. La Tierra es una esfera de radio $R = 6371 km$, con una atmósfera exponencial.
+4. La meteorología se "congela" durante todo el episodio: se usa el mismo dato horario de Open-Meteo para todas las elevaciones solares.
+
+Por lo tanto, consideramos una transmisión de radiación plano-paralela hacia las nubes, para llegar finalmente al observador, localizado en algún punto de Chile. 
+Los rayos viajan desde el sol, atraviesan la atmósfera antes de llegar a las nubes, las nubes abserven, reflejan o dispersan la radiación solar, y llega hasta nuestros ojos, luego de atravesar nuevamente la atmósfera. Todo eso puede ser tomado en cuenta como un término físico y así estimar la ocurrencia del arrebol dada el perfíl geométrico de las nubes. Podemos representarlo de la siguiente forma:
+
+$$ \text{Sol}\longrightarrow\text{atmósfera}\longrightarrow \text{nube}\longrightarrow\text{atmósfera}\longrightarrow\text{observador} $$
+
+El resultado se construye sumando las contribuciones de las celdas nubosas a lo largo de rayos de observación, para una elevación solar dada. A ese estadístico lo llamo el **modelo óptico** $P_{\rm óptico}$, y existe uno para cada valor de elevación solar $\alpha_i$.
+
+Pero un arrebol no es un instante, es una ventana. Por eso al final opero sobre todo el intervalo: sumo las intensidades $\Delta I$ de los rayos para cada elevación solar $\alpha_i$ y construyo un estadístico que indique si se dieron las condiciones físicas para que ocurriera el arrebol (un 1) o no se dieron, o no ocurrió (un 0). Ese número lo llamo el **índice** $Q(\alpha)$, por ninguna razón particular: la $Q$ viene después de la $P$.
+
+El proceso físico del arrebol puede ser descrito en cinco etapas:
+
+1. **Perfil geográfico y curvatura:** crear puntos a lo largo del acimut solar, con una separación espacial definida.
+2. **Trazado de rayos:** propagar rayos solares y rayos de visión, con curvatura y refracción si están habilitadas.
+3. **Transmisión e interacción:** estimar la atenuación atmosférica, la transmisión por nubes y la emisión efectiva de cada celda. ponderar la contribución con una función de fase según la capa y la geometría, y con un filtro de color que descarta la luz intensa pero poco roja.
+4. **Contribuciones óptica:** sumar las contribuciones por rayo, hallar el máximo e integrar sobre ángulos.
+5. **Indicador y predicción:** transformar la intensidad en un score, repetirlo para varias elevaciones solares y calcular estadísticos integrados.
+
+### 4.1 Perfíl geográfico y curvatura 
+
+El acimut solar indica hacia qué sector del horizonte se pone o aparece el Sol. En vez de usar solo el dato del lugar del observador, camino hacia esa dirección y consulto la meteorología en cada punto del camino.
+
+A partir de la posición inicial $(\phi_1,\lambda_1)$, el acimut $A$ y la distancia superficial $d$, el punto final sale de la geometría esférica. Defino el ángulo central:
+
+$$ \delta=\frac{d}{R}. $$
+
+La latitud final es
+
+$$ \phi_2=\arcsin\left[ \sin\phi_1\cos\delta+ \cos\phi_1\sin\delta\cos A \right]. $$
+
+La diferencia de longitud puede escribirse, en una forma estándar como
+
+$$ 
+\Delta\lambda=\rm{atan2} \left( \sin A\sin\delta\cos\phi_1, \ \cos\delta-\sin\phi_1\sin\phi_2 \right), 
+$$
+
+$$
+\lambda_2=\lambda_1+\Delta\lambda
+$$
+
+Se construye un **transecto** en la dirección del acimut solar $A$ sobre una Tierra: una esfera de radio $R_\oplus=6371\ \mathrm{km}$. Se dan una serie de pasos $\Delta s$ hasta alcanzar una distancia de 150 \mathrm{km}$. y en estos $i$ pasos se obtiene el perfil metereológico $P_i$. Cada entrada del perfil $P$ contiene distancia, latitud, longitud, elevación, nubosidad por capa y variables meteorológicas. 
+
+El modelo utiliza tres capas, cada una con su propio régimen de dispersión y reflexión de la radiación incidente:
+
+  Capa      Base (km)   Techo (km)   `KAP`   `KAPEM`
+  ------- ----------- ------------ ------- ---------
+  Alta            7.0          7.5    0.05      0.35
+  Media           2.5          6.0    0.90      0.50
+  Baja            0.4          2.0    0.97      0.90
+
+Dada la curvatura del terreno, sin duda es necesario aplicar la corrección de la tierra esférica, pero también es necesario
+
+La base se corrige según la altura del terreno:
+
+
+
+$$z_{\mathrm{base},k}(i)=\max(LB0_k,z_{\mathrm{terreno}}(i)+0.3),$$
+$$z_{\mathrm{techo},k}(i)=z_{\mathrm{base},k}(i)+(LB1_k-LB0_k).$$
+
+A veces se usa la aproximación de caída del horizonte
+
+$$ h_{\rm corr}(s)\simeq h-\frac{s^2}{2R}. $$
+
+Es una aproximación de pequeña distancia, que sale de expandir la geometría esférica. Para distancias grandes, o para rayos que hay que seguir con precisión, es preferible trabajar directamente con la transformación esférica.
+
+
+## 4.3 Rayos: refracción y bloqueo
+
+En la aproximación de Sol lejano, los rayos solares que alcanzan la región son paralelos fuera de la atmósfera. Con la convención del documento, una posible dirección inicial de propagación en el plano del corte es
+
+$$ \hat{\mathbf u}_0=(\cos\alpha,\sin\alpha). $$
+
+Este rayo es, en realidad, una serie de rayos donde la inclinación de su dirección de propagación va cambiando con el tiempo, dada la geometría de la órbita. ¿Cuánto tiempo? depende de la posición, estación, etc.
+
+
+
+
+
+
+**Transmitancia por nubes** (paso 7):
+
+$$ \ln T_{\rm nube}= \sum_j\Delta N_j\ln(1-c_j\kappa_j), \qquad T_{\rm nube}=e^{\ln T_{\rm nube}}. $$
+
+**Masa de aire efectiva** (paso 7):
+
+$$ m=\frac{1}{H_{\rm air}}\int e^{-h/H_{\rm air}}\,ds. $$
+
+**Separación espectral simplificada** (paso 7):
+
+$$ T_R=T_c e^{-\tau_{650}m},\qquad T_B=T_c e^{-\tau_{450}m}. $$
 
 ## 4.3 Suma angular
+**Emisión e interacción** (paso 8):
 
+$$ E_L=c_L(1-e^{-\sigma_L\Delta s}),\qquad \sigma_L=-\frac{\ln(1-\kappa_{{\rm Em},L})}{T_{\rm corr}}. $$
+
+**Filtro de color** (paso 8):
+
+$$ \rho=\ln\frac{R}{B},\qquad g_L(\rho)=t^2(3-2t),\quad t=\min\left(1,\max\left(0,\frac{\rho-\rho_{0,L}}{\rho_{1,L}-\rho_{0,L}}\right)\right). $$
+
+**Contribución de cada celda** (paso 8):
+
+$$ \Delta I_L= B_LE_L\Phi_LT_{\rm view} \left[T_R^{\rm Sun}e^{-\tau_{650}m_{\rm view}} -T_B^{\rm Sun}e^{-\tau_{450}m_{\rm view}}\right] g_L\,T_{\rm below}. $$
 
 ## 4.4 Índice Q
+
+Es un *score óptico normalizado*, acotado entre 0 y 1, que resume cuánta luz enrojecida llegaría al observador desde las nubes a lo largo de la dirección del Sol, según las aproximaciones de este documento.
+
+Junto a $Q$ calculo una segunda curva, $Q_f$, con un **filtro de color** que solo deja contar la luz muy enrojecida (ver 8.4 y 10.3). La comparación entre las dos dice cuánto del arrebol es realmente rojo.
 
 ## 4.5 Color rojo
 
