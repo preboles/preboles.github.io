@@ -101,7 +101,6 @@ Más de 100 años de esfuerzo y cooperación científica han hecho emerger bases
 
 Principalmente, los datos que se obtienen caracterizan la distribución de nubes bajas, medias y altas, y sus propiedades físicas, tales como su altura, velocidad, el porcentaje de cobertura de nubes, dada la grilla de valores de Open meteo, la cual tiene una resolución espacial de 11x11 km. Entonces, es importante visualizar esta información de forma anema para su entendimiento.
 
-
 ## Reportes por ciudad 
 
 Información por ciudad
@@ -128,8 +127,6 @@ Serie de tiempo:
 </p>
 
 
-
-
 ### 2.2 El ranking de ciudades 
 
 Cuando apareció el concepto de **Modelo Local**, fue preguntándome cuál sería la ciudad con más arreboles de Chile. 
@@ -142,23 +139,21 @@ Cuando apareció el concepto de **Modelo Local**, fue preguntándome cuál serí
 
 
 
-# 3 Modelos de predicción, y el modelo local
+# 3 Modelos de predicción: el modelo local
 
-
+En primera instancia y dada mi experiencia *local* prediciendo el arrebol, me daba cuenta que, dada la con distribución de nubes observadas con mis propios ojos, podía hacer una predicción que, muchas veces, funcionaba. Con eso en mente definí el **Modelo Local**, que considera que basta saber la información de las nubes sobre la cabeza del observador para realizar una estimación. Con el tiempo, me di cuenta que el modelo local estaba incompleto, y que era necesario tener en cuenta la distribución de las nubes hacia la dirección del sol, esto es lo que luego convertiré en el **Modelo óptico**. Para hablar sobre los modelos, primero debemos definir la unidad básica de préboles: el Perfil metereológico.  
 
 ### 3.1 El perfil metereológico
 
 *Por simplicidad, siempre se hablará del arrebol de la tarde, pero el del amanecer se modela de la misma forma*
 
-Si queremos predecir el arrebol en unas coordenadas geográficas dadas (latitud, longuitud) = $(\phi, \lambda)$, consultamos a Open-Meteo la distribución de nubes a lo largo del día y calculamos la hora en que ocurrirá la puesta de Sol. Luego consideramos la distribución de nubes a esa hora.
-
-Podemos entonces definir el **perfil meteorológico** P_i como un conjunto de puntos $i=1,\ldots,N$, donde cada punto es un arreglo de valores:
+Si queremos predecir el arrebol en unas coordenadas geográficas (latitud, longuitud) = $(\phi, \lambda)$ dadas, consultamos a Open-Meteo la distribución de nubes a lo largo del día y calculamos la hora en que ocurrirá la puesta de Sol, como también la dirección en la que está proyectado. Luego consideramos un transecto en la dirección de la puesta de sol. Podemos entonces definir el **perfil meteorológico** P_i como un conjunto de puntos $i=1,\ldots,N$, donde cada punto es un arreglo de valores:
 
 $$
 P_i=(d_i,\phi_i,\lambda_i, z_i, C_i^{\rm BAJAS},C_i^{\rm MEDIAS},C_i^{\rm ALTAS},T_{{\rm ambiente},i},p_i,H_i,SW_i)
 $$
 
-donde:
+donde la siguiente tabla describe cada uno de los componentes del Perfil metereoloógico:
 
 | Símbolo | Significado | Unidad |
 |---|---|---|
@@ -171,23 +166,23 @@ donde:
 | $H_i$ | humedad relativa | % |
 | $SW_i$ | radiación de onda corta (o *Short wavelength*) | $\frac{W}{m^2}$ |
 
-El primer punto, $i=1$, corresponde a la posición del observador, por lo que $d_1=0$. El **modelo local** utiliza solo este punto, $P_1$, es decir, sólo utilizamos la información metereológica proyectada sobre el observador. El **modelo óptico**, en cambio, avanza desde el observador en la dirección del acimut solar $A$ y consulta la meteorología en cada punto del camino. Si los puntos están separados por un paso constante $\Delta s$, la distancia de cada uno es
+La distancia $d_i$ serán elegidas de tal forma que siempre sean equiespaciadas. Si los puntos están separados por un paso constante $\Delta s$, la distancia de cada uno es
 
 $$
 d_i=(i-1)\ \Delta s,\qquad i=1,\ldots,N
 $$
 
-donde se cumple que d_1 = (1-1)\Delta s = 0. 
+donde se cumple que d_1 = (1-1)\Delta s = 0. Así, el primer punto $i=1$ corresponde a la posición del observador, por lo que $d_1=0$. El **modelo local** utiliza solo este punto, $P_1$, es decir, sólo utilizamos la información metereológica proyectada sobre el observador. 
 
+Por otro lado, el **modelo óptico** utiliza toda la información y avanza desde el observador en la dirección del acimut solar $A$, considerando la distribución de datos en múltiples lugares geográficos.
 
+### 3.2 El modelo local
 
-3.2 El modelo local
+El modelo local fue la primera idea de este proyecto, y [fue publicado como herramienta online](https://nicomedinap.github.io/2025/12/21/Preboles.html) en mi blog personal en Diciembre del 2025. Es un modelo basado en un "modelo experto" (una forma elegante de decir "al ojo"). es decir, en base a la  experiencia y datos. Trata de estimar la ocurrencia del arrebol dados los datos metereológicos locales, asumiendo que es posible sólo al considerar la metereología local. 
 
-Modelo basado en un "modelo experto" (una forma elegande de decir "al ojo"). es decir, en base a la  experiencia y datos. Trata de estimar la ocurrencia del arrebol dados los datos metereológicos locales, asumiendo que es posible sólo al considerar la metereología local. 
+Como se ha mencionado, para que exista un arrebol, hay ciertas variables atmosféricas que deben coincidir desde donde el observador contemplará el fenómeno, como por ejemplo la presencia o falta de algunas nubes o la visibilidad hacia la dirección del sol.
 
-
-
-Esta es (casi) la definición de una regresión logística. Básicamente es una regresión normal (la suma ponderada de la información disponible), la unidad base de las redes neuronales clásicas. La regresión logística se define de la siguiente forma:
+Entonces, necesitamos un estadístico que pueda describir la probabilidad de ocurrencia (ocurre/no ocurre, verdadero/falso, 0/1, etc) de un fenómeno dada la información que tenemos sobre él. Esta es (casi) la definición de una regresión logística. Básicamente es una regresión normal (la suma ponderada de la información disponible), la unidad base de las redes neuronales clásicas. La regresión logística se define de la siguiente forma:
 
 $$
 \displaystyle p(\vec{x})={\frac {1}{1+e^{-f(\vec{x}) }}},
@@ -211,11 +206,18 @@ $$
 \displaystyle p(\vec{x})=\frac{1}{1+\exp{ \left( -\left( \beta_{0} + \vec{\beta}\cdot \vec{x} \right) \right)}}.
 $$
 
-¿Cómo obtener el set de valores $\beta_i$? Éstos pueden ser obtenidos a través de métodos de ajustes estádisticos (como míminos cuadrados o métodos de máxima verosimilitud) si tenemos una base de datos con la qué consultar.
+¿Cómo obtener el set de valores $\beta_i$? Éstos pueden ser obtenidos a través de métodos de ajustes estadísticos (como míminos cuadrados o métodos de máxima verosimilitud) si tenemos una base de datos con la qué consultar (spoiler alert: no había).
+
+## 3.3 Cambio de paradigma: faltaba información relevante
+
+Sin datos, había que usar el modelo a ciegas: a veces funcionaba, a veces no. ¿El modelo realmente funcionaba o sólo estaba, por azar, reconociendo arreboles? Había que construir una base de datos con la que consultar y poder avanzar: Los charlatanes se regocijan en sus aciertos y esconden sus fallas. 
+
+Hasta agosto del 2026 
 
 
+Un día fu
 
-## 3.3 Oportunidades y cambio de paradigma 
+
 Éste es el modelo publicado el 20 de Diciembre del 2025. 
 
 
