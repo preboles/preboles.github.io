@@ -74,11 +74,7 @@ Para describir el arrebol con un modelo probabilistico, primero hay que asumir q
 Siguiendo esta línea argumentativa, hay dos estimaciones, que responden a preguntas distintas:
  
 - **Modelo local** $P_{\rm local}$: usa las condiciones sobre la cabeza del observador (nubosidad por capa, elevación solar, humedad, radiación, viento en altura). Todas las variables se interpolan al instante del arrebol, estimado para las nubes altas, cuando el angulo Solar $\alpha$ está a $-2^\circ$ de elevación. Es un modelo "experto", basado en datos y experiencia. Se basa en una suma logística de la información disponible. 
-- **Modelo óptico** $Q_{\rm óptico}$: Extensión natural del modelo anterior, incluyendo física óptica y geometría. Sigue la luz desde el Sol hasta el observador, a través de la atmósfera y de las nubes que hay lejos, en la dirección del Sol. En términos simbólicos, podemos representar la ruta de la luz como
-
-$$ 
-\text{Sol}\longrightarrow\text{atmósfera}\longrightarrow \text{nube}\longrightarrow\text{atmósfera}\longrightarrow\text{observador} 
-$$
+- **Modelo óptico** $Q_{\rm óptico}$: Extensión natural del modelo anterior, incluyendo física óptica y geometría. Sigue la luz desde el Sol hasta el observador, a través de la atmósfera y de las nubes que hay lejos, en la dirección del Sol.
 
 El modelo estima **qué tan favorables** son las condiciones para el arrebol dadas las coordenadas geográficas. Préboles no estima una "probabilidad calibrada", para eso es necesario tener una base de datos con la que contrastar, pero esa es una de las líneas de desarrollo del proyecto. 
 
@@ -208,7 +204,7 @@ $$
 
 ¿Cómo obtener el set de valores $\beta_i$? Éstos pueden ser obtenidos a través de métodos de ajustes estadísticos (como míminos cuadrados o métodos de máxima verosimilitud) si tenemos una base de datos con la qué consultar (spoiler alert: no había).
 
-## 3.3 Cambio de paradigma: mirando hacia el Acimut
+### 3.3 Cambio de paradigma: mirando hacia el Acimut
 
 Sin datos, había que usar el modelo a ciegas: a veces funcionaba, a veces no. ¿El modelo realmente funcionaba o sólo estaba, por azar, reconociendo arreboles? ¿Cómo distinguir si realmente funciona? Había que construir una base de datos con la que consultar y poder avanzar: Los charlatanes se regocijan en sus aciertos y esconden sus fallas. 
 
@@ -230,25 +226,26 @@ Su ventaja principal frente al **modelo local** $P_{\rm local}$ es que incorpora
 ### 4.1 El arrebol es un episodio
 
 En astronomía, elevación solar = tiempo, así que contrastar calcular $Q(\alpha)$ es asumir que el arrebol no es un instante del día, sino un **episodio**, un intervalo o ventana de tiempo donde potencialmente puede ocurrir el fenómeno físico del arrebol. 
-En un pequeño intervalo temporal $\Delta t$ el ángulo de elevación solar cambia un $\Delta \alpha$. Si en ese cambio, además, es observada una intensidad de luz $\Delta I$ de los rayos solares en una nube, es posible construir un estadístico dada la evolución temporal de la serie de tiempo Q(\alpha_i), y así indicar si se dieron las condiciones físicas para que ocurriera el arrebol o no.
+En un pequeño intervalo temporal $\Delta t$ el ángulo de elevación solar cambia un $\Delta \alpha$. Si en ese cambio, además, es observada una intensidad de luz $\Delta I$ de los rayos solares en una nube, es posible construir un estadístico dada la evolución temporal de la serie de tiempo $Q(\alpha_i)$, y así indicar si se dieron las condiciones físicas para que ocurriera el arrebol o no.
 
 ### 4.2 Suposiciónes del modelo
 
 Para poder construir la física y el proceso anterior, las siguiente suposiciones fueron tomadas en cuenta:
 
-1. El problema es puede ser descrito de forma bidimensional. Se trabaja con un "corte vertical" a lo largo del acimut del Sol. Se supone que las nubes no cambian en la dirección transversal.
-2. La cobertura nubosa es un medio parcialmente opaco, por lo tanto, es posible utilizar las leyes de Beer Lambert.
-3. Una cobertura de 40% de nubes no se modela como "nubes sueltas" con huecos entre ellas, sino como una capa de espesor fijo que atenúa una fracción  $c_\kappa$ de la luz en cada celda atravesada.
-4. La Tierra es una esfera de radio $R = 6371 km$, con una atmósfera exponencial.
-5. La meteorología no cambia durante todo el episodio: se usa el mismo dato horario de Open-Meteo para todas las elevaciones solares.
+1. El problema es puede ser descrito de forma bidimensional. Es decir, usando dos coordenadas espaciales $(x, y)$.
+2. Se trabaja con un "corte vertical" a lo largo del acimut del Sol.
+3. Se supone que las nubes (y la metereología en general) no cambian en la dirección transversal.
+4. La cobertura nubosa es un medio parcialmente opaco, por lo tanto, es posible utilizar las leyes de Beer Lambert.
+5. Una cobertura de 40% de nubes no se modela como "nubes sueltas" con huecos entre ellas, sino como una capa de espesor fijo que atenúa una fracción  $c_\kappa$ de la luz en cada celda atravesada.
+6. La Tierra es una esfera de radio $R = 6371 km$, con una atmósfera exponencial.
 
 Por lo tanto, consideramos una transmisión de radiación plano-paralela hacia las nubes, para llegar finalmente al observador, localizado en algún punto de Chile. El proceso físico del arrebol puede ser descrito en cinco etapas:
 
-1. **Perfil geográfico y curvatura:** crear puntos a lo largo del acimut solar, con una separación espacial definida.
-2. **Trazado de rayos:** propagar rayos solares y rayos de visión, con curvatura y refracción si están habilitadas.
-3. **Transmisión e interacción:** estimar la atenuación atmosférica, la transmisión por nubes y la emisión efectiva de cada celda. ponderar la contribución con una función de fase según la capa y la geometría, y con un filtro de color que descarta la luz intensa pero poco roja.
-4. **Contribuciones óptica:** sumar las contribuciones por rayo, hallar el máximo e integrar sobre ángulos.
-5. **Indicador y predicción:** transformar la intensidad en un score, repetirlo para varias elevaciones solares y calcular estadísticos integrados.
+1. **Perfil geográfico y curvatura:** crear puntos a lo largo del Acimut solar, con una separación espacial definida.
+2. **Trazado de rayos:** propagar rayos solares y rayos de visión, y su interacción con las nubes, tanto reflexión como dispersión. 
+3. **Transmisión e interacción:** estimar la atenuación atmosférica, la transmisión por nubes y la emisión efectiva de cada celda. Ponderar la contribución con una función de fase según la capa y la geometría.
+4. **Contribuciones óptica:** sumar las contribuciones por rayo, filtrar la luz roja e integrar sobre ángulos.
+5. **Indicador y predicción:** transformar la intensidad en un **estadístico**, repetirlo para varias elevaciones solares y calcular estadísticos integrados.
 
 Iremos punto por punto explicando el proceso, pero las matemáticas serán dejadas en otro lugar.
 
