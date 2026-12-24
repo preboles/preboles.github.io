@@ -208,7 +208,7 @@ $$
 
 ¿Cómo obtener el set de valores $\beta_i$? Éstos pueden ser obtenidos a través de métodos de ajustes estadísticos (como míminos cuadrados o métodos de máxima verosimilitud) si tenemos una base de datos con la qué consultar (spoiler alert: no había).
 
-## 3.3 Cambio de paradigma: faltaba información relevante
+## 3.3 Cambio de paradigma: mirando hacia el Acimut
 
 Sin datos, había que usar el modelo a ciegas: a veces funcionaba, a veces no. ¿El modelo realmente funcionaba o sólo estaba, por azar, reconociendo arreboles? ¿Cómo distinguir si realmente funciona? Había que construir una base de datos con la que consultar y poder avanzar: Los charlatanes se regocijan en sus aciertos y esconden sus fallas. 
 
@@ -256,7 +256,7 @@ Iremos punto por punto explicando el proceso, pero las matemáticas serán dejad
 
 El acimut solar indica hacia qué sector del horizonte se pone o aparece el Sol. En vez de usar solo el dato del lugar del observador, camino hacia esa dirección y consulto la meteorología en cada punto del camino.
 
-A partir de la posición inicial $(\phi_1,\lambda_1)$, el acimut $A$ y la distancia superficial $d$, el punto final sale de la geometría esférica. Defino el ángulo central:
+A partir de la posición inicial $(\phi_1,\lambda_1)$, el acimut $A$ y la distancia superficial $d$, el punto final sale de la geometría esférica. Como en geometría esférica, ir de un punto a otro equivale a definir un vector del origen a uno de esos puntos y rotarlo un angulo. Si se define ese ángulo central $\delta$:
 
 $$ \delta=\frac{d}{R}. $$
 
@@ -274,15 +274,15 @@ $$
 \lambda_2=\lambda_1+\Delta\lambda
 $$
 
-Se construye un **transecto** en la dirección del acimut solar $A$ sobre una Tierra: una esfera de radio $R_\oplus=6371\ \mathrm{km}$. Se dan una serie de pasos $\Delta s$ hasta alcanzar una distancia de 150 $\mathrm{km}$. y en estos $i$ pasos se obtiene el perfil metereológico $P_i$. Cada entrada del perfil $P$ contiene distancia, latitud, longitud, elevación, nubosidad por capa y variables meteorológicas. 
+Se construye un **transecto** en la dirección del acimut solar $A$ sobre la Tierra (una esfera de radio $R_\oplus=6371\ \mathrm{km}$). Se dan una serie de pasos $\Delta s$ hasta alcanzar una distancia de 150 $\mathrm{km}$. y en estos $i$ pasos se obtiene el perfil metereológico $P_i$. Cada entrada del perfil $P$ contiene distancia, latitud, longitud, elevación, nubosidad por capa y variables meteorológicas. 
 
 El modelo utiliza tres capas, cada una con su propio régimen de dispersión y reflexión de la radiación incidente:
 
-  Capa      Base (km)   Techo (km)   `KAP`   `KAPEM`
-  ------- ----------- ------------ ------- ---------
-  Alta            7.0          7.5    0.05      0.35
-  Media           2.5          6.0    0.90      0.50
-  Baja            0.4          2.0    0.97      0.90
+| Capa  | Base (km) | Techo (km) | `KAP` | `KAPEM` |
+|-------|-----------|------------|-------|---------|
+| Alta  | 7.0       | 7.5        | 0.05  | 0.35    |
+| Media | 2.5       | 6.0        | 0.90  | 0.50    |
+| Baja  | 0.4       | 2.0        | 0.97  | 0.90    |
 
 Dada la curvatura del terreno, sin duda es necesario aplicar la corrección de la tierra esférica, pero también es necesario
 
@@ -300,7 +300,7 @@ $$ h_{\rm corr}(s)\simeq h-\frac{s^2}{2R}. $$
 Es una aproximación de pequeña distancia, que sale de expandir la geometría esférica. Para distancias grandes, o para rayos que hay que seguir con precisión, es preferible trabajar directamente con la transformación esférica.
 
 
-## 4.3 Rayos: refracción y bloqueo
+## 4.4 Trazado de rayos
 
 En la aproximación de Sol lejano, los rayos solares que alcanzan la región son paralelos fuera de la atmósfera. Con la convención del documento, una posible dirección inicial de propagación en el plano del corte es
 
