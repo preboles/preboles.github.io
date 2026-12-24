@@ -74,7 +74,7 @@ Para describir el arrebol con un modelo probabilistico, primero hay que asumir q
 Siguiendo esta línea argumentativa, hay dos estimaciones, que responden a preguntas distintas:
  
 - **Modelo local** $P_{\rm local}$: usa las condiciones sobre la cabeza del observador (nubosidad por capa, elevación solar, humedad, radiación, viento en altura). Todas las variables se interpolan al instante del arrebol, estimado para las nubes altas, cuando el angulo Solar $\alpha$ está a $-2^\circ$ de elevación. Es un modelo "experto", basado en datos y experiencia. Se basa en una suma logística de la información disponible. 
-- **Modelo óptico** $P_{\rm óptico}$: Extensión natural del modelo anterior, incluyendo física óptica y geometría. Sigue la luz desde el Sol hasta el observador, a través de la atmósfera y de las nubes que hay lejos, en la dirección del Sol. En términos simbólicos, podemos representar la ruta de la luz como
+- **Modelo óptico** $Q_{\rm óptico}$: Extensión natural del modelo anterior, incluyendo física óptica y geometría. Sigue la luz desde el Sol hasta el observador, a través de la atmósfera y de las nubes que hay lejos, en la dirección del Sol. En términos simbólicos, podemos representar la ruta de la luz como
 
 $$ 
 \text{Sol}\longrightarrow\text{atmósfera}\longrightarrow \text{nube}\longrightarrow\text{atmósfera}\longrightarrow\text{observador} 
@@ -210,41 +210,39 @@ $$
 
 ## 3.3 Cambio de paradigma: faltaba información relevante
 
-Sin datos, había que usar el modelo a ciegas: a veces funcionaba, a veces no. ¿El modelo realmente funcionaba o sólo estaba, por azar, reconociendo arreboles? Había que construir una base de datos con la que consultar y poder avanzar: Los charlatanes se regocijan en sus aciertos y esconden sus fallas. 
+Sin datos, había que usar el modelo a ciegas: a veces funcionaba, a veces no. ¿El modelo realmente funcionaba o sólo estaba, por azar, reconociendo arreboles? ¿Cómo distinguir si realmente funciona? Había que construir una base de datos con la que consultar y poder avanzar: Los charlatanes se regocijan en sus aciertos y esconden sus fallas. 
 
-Hasta agosto del 2026 
+Un día por la mañana, en el lugar donde vivía, Préboles anunciaba un 10% de prob. de arrebol, y afuera, hacia la cordillera, el cielo más hermoso que avistaba desde hace un tiempo. Ese día tenía que ir en dirección a la cordillera, entonces me fui todo el camino pensando por qué (mierda) Préboles no detectaba tal fenómeno, ya que tenía todo lo necesario (solo nubes altas). En un momento, me di cuenta que el arrebol se extendía hasta el horizonte, por detrás de una de las montañas locales más grandes (sobre los 3mil metros). Esas nubes estaban por lo menos a 50-100 km, sin duda estaban fuera de la casilla de 11x11 km de Open-meteo. En ese momento comprendí que ese arrebol no estaba ocurriendo en las nubes sobre mi cabeza, sino que en las nubes que estaban de camino al sol, hacia el **Acimut** solar.
 
+Es posible avistar arreboles de nubes distantes si la configuración geométrica de las nubes lo permite; y de la misma forma, no será posible ver el arrebol, incluso en las mejores **condiciones locales** si es que hay nubes en dirección al acimut, y la luz es bloqueada o absorbida. 
+Entonces, dado que los rayos del sol viajan en línea recta, como el buen vector que es, es posible recurrir a la física óptica para describir las interacción en el camino óptico que tienen los rayos del sol hasta un posible observador. Emergía un nuevo paradigma.
 
-Un día fu
+## 4 El Modelo óptico Q
 
-
-Éste es el modelo publicado el 20 de Diciembre del 2025. 
-
-
-
-
-
-## 4 El Modelo óptico
-
-El modelo óptico combina geometría esférica, un perfil atmosférico simplificado, trazado de rayos, transmisión por nubes, atenuación espectral y funciones de fase distintas por capa. Su ventaja principal frente al **modelo local** $P_{\rm local}$ es que incorpora la posición de las nubes en la dirección solar y la visibilidad entre las nubes y el observador.
-
-Para poder construir la física y el proceso anterior, las siguiente suposiciones fueron tomadas en cuenta:
-
-1. El problema es bidimensional. Se trabaja con un "corte vertical" a lo largo del acimut del Sol. Se supone que las nubes no cambian en la dirección transversal.
-2. La cobertura nubosa es un medio parcialmente opaco. Una cobertura de 40% no se modela como "nubes sueltas" con huecos entre ellas, sino como una capa de espesor fijo que atenúa una fracción  $c_\kappa$ de la luz en cada celda atravesada.
-3. La Tierra es una esfera de radio $R = 6371 km$, con una atmósfera exponencial.
-4. La meteorología se "congela" durante todo el episodio: se usa el mismo dato horario de Open-Meteo para todas las elevaciones solares.
-
-Por lo tanto, consideramos una transmisión de radiación plano-paralela hacia las nubes, para llegar finalmente al observador, localizado en algún punto de Chile. 
-Los rayos viajan desde el sol, atraviesan la atmósfera antes de llegar a las nubes, las nubes abserven, reflejan o dispersan la radiación solar, y llega hasta nuestros ojos, luego de atravesar nuevamente la atmósfera. Todo eso puede ser tomado en cuenta como un término físico y así estimar la ocurrencia del arrebol dada el perfíl geométrico de las nubes. Podemos representarlo de la siguiente forma:
+Los rayos viajan desde el sol, atraviesan la atmósfera antes de llegar a las nubes, las nubes abserven, reflejan o dispersan la radiación solar, y llega hasta nuestros ojos, luego de atravesar nuevamente la atmósfera. Podemos representarlo de la siguiente forma:
 
 $$ \text{Sol}\longrightarrow\text{atmósfera}\longrightarrow \text{nube}\longrightarrow\text{atmósfera}\longrightarrow\text{observador} $$
 
-El resultado se construye sumando las contribuciones de las celdas nubosas a lo largo de rayos de observación, para una elevación solar dada. A ese estadístico lo llamo el **modelo óptico** $P_{\rm óptico}$, y existe uno para cada valor de elevación solar $\alpha_i$.
+Así, cada concepto anterior puede ser modelado físicamente y así estimar la ocurrencia del arrebol dado el perfíl meteorológico $P_i$ en una serie de puntos equiespaciados en la dirección del acimut solar. El resultado se construye sumando las contribuciones de las celdas nubosas (una grilla de nubes) a lo largo de rayos de observación, para una elevación solar $\alpha$ dada. A ese estadístico lo llamo el **modelo óptico** $Q_{\rm óptico}$, y existe uno para cada valor de elevación solar $\alpha_i$ con respecto al observador.
 
-Pero un arrebol no es un instante, es una ventana. Por eso al final opero sobre todo el intervalo: sumo las intensidades $\Delta I$ de los rayos para cada elevación solar $\alpha_i$ y construyo un estadístico que indique si se dieron las condiciones físicas para que ocurriera el arrebol (un 1) o no se dieron, o no ocurrió (un 0). Ese número lo llamo el **índice** $Q(\alpha)$, por ninguna razón particular: la $Q$ viene después de la $P$.
+Su ventaja principal frente al **modelo local** $P_{\rm local}$ es que incorpora la posición de las nubes en la dirección solar y la visibilidad entre las nubes y el observador.
 
-El proceso físico del arrebol puede ser descrito en cinco etapas:
+### 4.1 El arrebol es un episodio
+
+En astronomía, elevación solar = tiempo, así que contrastar calcular $Q(\alpha)$ es asumir que el arrebol no es un instante del día, sino un **episodio**, un intervalo o ventana de tiempo donde potencialmente puede ocurrir el fenómeno físico del arrebol. 
+En un pequeño intervalo temporal $\Delta t$ el ángulo de elevación solar cambia un $\Delta \alpha$. Si en ese cambio, además, es observada una intensidad de luz $\Delta I$ de los rayos solares en una nube, es posible construir un estadístico dada la evolución temporal de la serie de tiempo Q(\alpha_i), y así indicar si se dieron las condiciones físicas para que ocurriera el arrebol o no.
+
+### 4.2 Suposiciónes del modelo
+
+Para poder construir la física y el proceso anterior, las siguiente suposiciones fueron tomadas en cuenta:
+
+1. El problema es puede ser descrito de forma bidimensional. Se trabaja con un "corte vertical" a lo largo del acimut del Sol. Se supone que las nubes no cambian en la dirección transversal.
+2. La cobertura nubosa es un medio parcialmente opaco, por lo tanto, es posible utilizar las leyes de Beer Lambert.
+3. Una cobertura de 40% de nubes no se modela como "nubes sueltas" con huecos entre ellas, sino como una capa de espesor fijo que atenúa una fracción  $c_\kappa$ de la luz en cada celda atravesada.
+4. La Tierra es una esfera de radio $R = 6371 km$, con una atmósfera exponencial.
+5. La meteorología no cambia durante todo el episodio: se usa el mismo dato horario de Open-Meteo para todas las elevaciones solares.
+
+Por lo tanto, consideramos una transmisión de radiación plano-paralela hacia las nubes, para llegar finalmente al observador, localizado en algún punto de Chile. El proceso físico del arrebol puede ser descrito en cinco etapas:
 
 1. **Perfil geográfico y curvatura:** crear puntos a lo largo del acimut solar, con una separación espacial definida.
 2. **Trazado de rayos:** propagar rayos solares y rayos de visión, con curvatura y refracción si están habilitadas.
@@ -252,7 +250,9 @@ El proceso físico del arrebol puede ser descrito en cinco etapas:
 4. **Contribuciones óptica:** sumar las contribuciones por rayo, hallar el máximo e integrar sobre ángulos.
 5. **Indicador y predicción:** transformar la intensidad en un score, repetirlo para varias elevaciones solares y calcular estadísticos integrados.
 
-### 4.1 Perfíl geográfico y curvatura 
+Iremos punto por punto explicando el proceso, pero las matemáticas serán dejadas en otro lugar.
+
+### 4.3 Perfíl geográfico y curvatura 
 
 El acimut solar indica hacia qué sector del horizonte se pone o aparece el Sol. En vez de usar solo el dato del lugar del observador, camino hacia esa dirección y consulto la meteorología en cada punto del camino.
 
@@ -274,7 +274,7 @@ $$
 \lambda_2=\lambda_1+\Delta\lambda
 $$
 
-Se construye un **transecto** en la dirección del acimut solar $A$ sobre una Tierra: una esfera de radio $R_\oplus=6371\ \mathrm{km}$. Se dan una serie de pasos $\Delta s$ hasta alcanzar una distancia de 150 \mathrm{km}$. y en estos $i$ pasos se obtiene el perfil metereológico $P_i$. Cada entrada del perfil $P$ contiene distancia, latitud, longitud, elevación, nubosidad por capa y variables meteorológicas. 
+Se construye un **transecto** en la dirección del acimut solar $A$ sobre una Tierra: una esfera de radio $R_\oplus=6371\ \mathrm{km}$. Se dan una serie de pasos $\Delta s$ hasta alcanzar una distancia de 150 $\mathrm{km}$. y en estos $i$ pasos se obtiene el perfil metereológico $P_i$. Cada entrada del perfil $P$ contiene distancia, latitud, longitud, elevación, nubosidad por capa y variables meteorológicas. 
 
 El modelo utiliza tres capas, cada una con su propio régimen de dispersión y reflexión de la radiación incidente:
 
